@@ -3,6 +3,8 @@ name: CI/CD
 # Thin trigger. The CI/CD pipeline lives in C# — the `dev workflow` command — and is mode-aware:
 # push/PR run clean->build->test; a published release verifies tag == props <Version>, then runs
 # clean->build->pack->push (no test gate). Publishing happens ONLY on the `release` event.
+# The Release build packs into artifacts/packages (source/Directory.Build.props). A green master
+# push uploads that nupkg as Packages-N and fails if it is missing, so `dev release` can find it.
 # No schedule here: the monthly icon sync lives in sync-icons.yml, so this workflow (which nuget.org
 # trusted publishing is bound to) is never disabled for inactivity. See readme "Syncing icons and releasing".
 
@@ -46,6 +48,8 @@ jobs:
     permissions:
       contents: read
       id-token: write
+      # write: upload-artifact publishes Packages-* with the job token.
+      actions: write
 
     steps:
       - name: Checkout repository
@@ -85,9 +89,13 @@ jobs:
           exit $LASTEXITCODE
 
       - name: Upload Artifacts
-        if: always()
+        # Green master push only. `dev release` looks for Packages-* on the
+        # successful workflow.yml run of the tagged commit. Pull requests, the
+        # trusted-publishing probe, and the release event are not that run.
+        # error fails the push when the Release build left no nupkg.
+        if: success() && github.event_name == 'push' && github.ref == 'refs/heads/master'
         uses: actions/upload-artifact@v7
         with:
           name: Packages-${{ github.run_number }}
           path: artifacts/packages/*.nupkg
-          if-no-files-found: ignore
+          if-no-files-found: error
