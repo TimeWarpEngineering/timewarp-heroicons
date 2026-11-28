@@ -50,6 +50,12 @@ Acceptance:
 - Created: 0419ac41-8a5e-4219-b5dc-413ae12783ef (2026-11-28), filed from the jenzi session while running the release-pending wave for Steven
 - Implementer: Release builds pack into `artifacts/packages`; the master push upload fails when that nupkg is missing. The commit attest then failed `package-pin-currency` (Error). Boy-scout: bumped the five dev-only pins it named. Warnings `ci-code-coverage` and `vscode-window-icon` were already present and were left (exit 0).
 - Implement oracle: implemented by implementer-cursor (cursor, vendor xai, model grok-4.7-high), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Done — 2026-11-28T21:36:23Z
+- Review oracle: claude (Claude Code, model claude-opus-5-5), effort 1, roster general, turn cap 80, round 1, disposition clean (0 findings) — 2026-11-29
+- Review oracle: review by reviewer-claude (claude, vendor anthropic, model claude-opus-5-5, response model claude-opus-5-5), session c1dbd0e0-86d2-452c-b3b2-87b1e06af0f8, max-turns 80, artifacts general.md, merged.md, disposition.md — 2026-11-28T21:37:44Z
+
+## Review
+
+- Round 1: Done
 
 ## Notes
 
@@ -73,6 +79,13 @@ Gates:
 Smoke check beside the build: `dotnet build tests/sample-app/sample-app.csproj -c Debug` left the Release nupkg hash unchanged (`ad5164933767e197926b449c38994b2dcdc1ed10339b7be22cbc6b889f23fb95`).
 
 The last checklist item waits on merge. This walk does not merge.
+
+### Review
+
+- Rounds: 1. Roster: general. Effort: 1 (by-diff, 159 lines).
+- Final counts: 0 bug, 0 suggestion, 0 nit (0 open, 0 fixed, 0 wontfix).
+- Disposition: **clean**.
+- Paths: `review/review-framework.md`, `review/round-1/general.md`, `review/round-1/merged.md`, `review/disposition.md`.
 
 ### How to validate
 
