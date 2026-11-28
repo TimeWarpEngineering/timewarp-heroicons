@@ -3,6 +3,9 @@
 #endregion
 #region Design
 // PR/merge: clean -> build -> test
+// The Release build packs the library into artifacts/packages
+// (GeneratePackageOnBuild + PackageOutputPath in source/Directory.Build.props).
+// The master push upload publishes that nupkg as Packages-N.
 // Release: verify tag == props Version -> clean -> build -> pack -> push (no test gate)
 // Auto-detects mode from GITHUB_EVENT_NAME or --mode. Only the `release` event maps to
 // Release; workflow_dispatch is a normal Merge run (publishing needs a GitHub release).
