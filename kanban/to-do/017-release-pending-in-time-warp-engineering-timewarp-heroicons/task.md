@@ -2,17 +2,14 @@
 
 ## Description
 
-[Brief description of the task]
+Release pending in TimeWarpEngineering/timewarp-heroicons.
+State: needs-release
+source 2.2.0.1-beta.1 is ahead of feed 2.2.0
+Release 2.2.0.1-beta.1 as already chosen. Do not mint a newer version.
+An empty product diff is expected. The version is already in the tree. This pull request may change only the task kitchen. The wave releases that version after merge.
 
-## Checklist
-
-- [ ] Item 1
-- [ ] Item 2
+Version: keep <Version> in source/Directory.Build.props at 2.2.0.1-beta.1. Do not bump it. When this task changes no other product file, an empty product diff is correct, and the wave releases this version after merge. The prerelease suffix is -beta.N, never +beta.N. The wave releases it after merge.
 
 ## Session
 
-- Created: 2539606 (2026-11-28)
-
-## Notes
-
-[Additional context]
+- Minted by ganda task wave run 20261128T201439Z-9785fe
