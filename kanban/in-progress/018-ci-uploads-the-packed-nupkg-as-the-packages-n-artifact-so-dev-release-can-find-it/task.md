@@ -48,7 +48,7 @@ Acceptance:
 ## Session
 
 - Created: 0419ac41-8a5e-4219-b5dc-413ae12783ef (2026-11-28), filed from the jenzi session while running the release-pending wave for Steven
-- Implementer: Release builds pack into `artifacts/packages`; the master push upload fails when that nupkg is missing. Audit warnings `ci-code-coverage` and `vscode-window-icon` were already present and were left (exit 0).
+- Implementer: Release builds pack into `artifacts/packages`; the master push upload fails when that nupkg is missing. The commit attest then failed `package-pin-currency` (Error). Boy-scout: bumped the five dev-only pins it named. Warnings `ci-code-coverage` and `vscode-window-icon` were already present and were left (exit 0).
 
 ## Notes
 
@@ -62,10 +62,12 @@ The Release build (`./bin/dev build` and the `dev workflow` build step, both `-c
 
 No test file covers `PackageOutputPath`, the workflow upload, or `WorkflowCommand`. None was added. CI runs the suite on the pull request.
 
+Boy-scout, after the first commit's attest failed `package-pin-currency`: `Directory.Packages.props` now pins TimeWarp.Amuru and TimeWarp.Amuru.Tools at 3.0.0-beta.11, TimeWarp.Build.Tasks at 2.0.1-beta.2, and TimeWarp.Nuru and TimeWarp.Nuru.DevCli at 4.0.0-beta.18. Library `<Version>` is unchanged. `dotnet run --file tools/dev-cli/dev.cs -- --help` compiled and printed the command list.
+
 Gates:
-- `./bin/dev build`: pass, 0 errors, 9 pre-existing warnings. Packed `artifacts/packages/timewarp-heroicons.2.2.0.1-beta.1.nupkg` (196k). No nupkg left under `source/timewarp-heroicons/bin/Release/`.
-- Test files: none added or edited, and no test names the type or the workflow upload. Not run here.
-- `ganda repo audit`: pass, exit 0, 42 passed, 0 failed, 2 pre-existing warnings (`ci-code-coverage`, `vscode-window-icon`).
+- `./bin/dev build`: pass, 0 errors, 9 pre-existing warnings. Packed `artifacts/packages/timewarp-heroicons.2.2.0.1-beta.1.nupkg`. No nupkg under `source/timewarp-heroicons/bin/Release/`. Rerun after the pin bump: pass, same package path.
+- Test files: none added or edited, and no test names the type, the workflow upload, or the pin bump. Not run here.
+- `ganda repo audit`: the commit attest failed `package-pin-currency` (Error). After the pin bump: pass, exit 0, 42 passed, 0 failed, 2 pre-existing warnings (`ci-code-coverage`, `vscode-window-icon`).
 
 Smoke check beside the build: `dotnet build tests/sample-app/sample-app.csproj -c Debug` left the Release nupkg hash unchanged (`ad5164933767e197926b449c38994b2dcdc1ed10339b7be22cbc6b889f23fb95`).
 
