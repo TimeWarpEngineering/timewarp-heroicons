@@ -69,17 +69,18 @@ changes for the three rules; the covering tests pass; the host audit shows
 - Review oracle: round 1 by general (grok, model grok-4.7), GANDA_SESSION 2753106, GROK_SESSION_ID 5eac1f78-1af8-450e-b977-14331940f227, effort 1, turn cap 80, 2026-12-07. Open finding M1 in review/round-1/merged.md. Disposition not written.
 - Review oracle: review by reviewer-grok (grok, vendor xai, model grok-4.7, response model grok-4.7), session 5eac1f78-1af8-450e-b977-14331940f227, max-turns 80, artifacts general.md, merged.md — 2026-12-07T06:18:53Z
 - Implement oracle: implement-fix-2 by implementer-claude (claude, vendor anthropic, model claude-opus-5-5, response model claude-opus-5-5), session 97f8c2b8-b49a-4b13-b26c-4e7beed30194, max-turns 500, Done — 2026-12-07T06:19:45Z
+- Review oracle: round 2 by general (grok, model grok-4.7), GANDA_SESSION 2753106, GROK_SESSION_ID 2488dbbe-9ba3-4b78-bfe4-0b89b7866c23, effort 1, turn cap 80 (cursor uncapped), 2026-12-07. M1 fixed. Disposition clean.
 
 ## Review
 
 - Round 1: Blocked — open M1
 - Fix pass for round 1: M1 fixed — baseline entries added for TWA0023, TWA0053, TWA0054 under `.editorconfig`
-
+- Round 2: Done
 ## Notes
 
 Other stale pins the audit names can be bumped in the same change when they build clean.
 
-Review round 1: `review/round-1/merged.md` (M1 open). `review/review-framework.md`.
+Review round 2: `review/round-2/merged.md` (M1 fixed, 0 open). `review/disposition.md`. `review/review-framework.md`.
 
 ## Results
 
@@ -102,6 +103,10 @@ Gates:
 - Fix pass (review round 1 M1): `./bin/dev build` — passed, 0 errors. Baseline JSON parses. No test file covers the baseline; the host audit runs `analyzer-suppressions`.
 - `./bin/dev deps check` — not available in this repo's dev CLI.
 - `ganda repo audit` — left to the host audit step.
+
+### Review
+
+Rounds: 2. Roster: general. Effort: 1. Round 1 raised one bug (M1, open). The fix pass closed it. Round 2 carried M1 as fixed and raised nothing new. Final counts: bug 0 open / 1 fixed / 0 wontfix; suggestion 0; nit 0. Disposition: clean. No wontfix and no escalation. Paths: `review/review-framework.md`, `review/round-2/merged.md`, `review/disposition.md`.
 
 ### How to validate
 

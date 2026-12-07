@@ -6,11 +6,15 @@
 **Plan / brief:** Bump `TimeWarp.SourceGenerators` to 1.0.0-beta.21 (or newer), add the task's three `severity = none` lines naming task 020, and leave the TWA0023 / TWA0053 / TWA0054 findings for task 020. Other stale TimeWarp pins may ride along when they build clean.
 **Effort:** 1 (general only)
 **Reviewer roster:** general
-**Session IDs:** GANDA_SESSION 2753106; GROK_SESSION_ID 5eac1f78-1af8-450e-b977-14331940f227
+**Session IDs:** Round 1: GANDA_SESSION 2753106; GROK_SESSION_ID 5eac1f78-1af8-450e-b977-14331940f227. Round 2: GANDA_SESSION 2753106; GROK_SESSION_ID 2488dbbe-9ba3-4b78-bfe4-0b89b7866c23.
+
+## Round 2 scope
+
+Re-review the delta since round 1, not the whole branch. Product delta is `418ccea` (`.timewarp/suppression-baseline.json` only). Kitchen lands `418ccea` and `e3ae10b` are in scope as the Results record. Prior round files stay frozen. No `evidence/` screenshots.
 
 ## Budget (by-diff)
 
-- Lines changed: 174
+- Lines changed: 87
 - Effort: 1
 - TCB hits: none
 - Roster axes: general
