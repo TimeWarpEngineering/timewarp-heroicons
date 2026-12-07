@@ -66,10 +66,19 @@ changes for the three rules; the covering tests pass; the host audit shows
 
 - Created: 0419ac41-8a5e-4219-b5dc-413ae12783ef (2026-12-07), filed from the jenzi session for Steven after the release-pending wave parked
 - Implement oracle: implemented by implementer-claude (claude, vendor anthropic, model claude-opus-5-5, response model claude-opus-5-5), session c627368c-ad74-41f3-9f7a-0e98ec627edb, max-turns 500, Done — 2026-12-07T06:14:30Z
+- Review oracle: round 1 by general (grok, model grok-4.7), GANDA_SESSION 2753106, GROK_SESSION_ID 5eac1f78-1af8-450e-b977-14331940f227, effort 1, turn cap 80, 2026-12-07. Open finding M1 in review/round-1/merged.md. Disposition not written.
+- Review oracle: review by reviewer-grok (grok, vendor xai, model grok-4.7, response model grok-4.7), session 5eac1f78-1af8-450e-b977-14331940f227, max-turns 80, artifacts general.md, merged.md — 2026-12-07T06:18:53Z
+
+## Review
+
+- Round 1: Blocked — open M1
+- Fix pass for round 1: M1 fixed — baseline entries added for TWA0023, TWA0053, TWA0054 under `.editorconfig`
 
 ## Notes
 
 Other stale pins the audit names can be bumped in the same change when they build clean.
+
+Review round 1: `review/round-1/merged.md` (M1 open). `review/review-framework.md`.
 
 ## Results
 
@@ -80,13 +89,16 @@ names task 020, which fixes the findings and removes the lines. `.editorconfig` 
 severity line for these rules. The other stale TimeWarp pins ride along because they build clean:
 `TimeWarp.Amuru` and `TimeWarp.Amuru.Tools` 3.0.0-beta.11 → beta.12, `TimeWarp.Jaribu`
 1.0.0-beta.18 → beta.20, `TimeWarp.Nuru` and `TimeWarp.Nuru.DevCli` 4.0.0-beta.18 → beta.20.
-No source files changed.
+No source files changed. `.timewarp/suppression-baseline.json` records the three new
+`.editorconfig` opt-outs (`TWA0023`, `TWA0053`, `TWA0054`, count 1 each) so the
+`analyzer-suppressions` audit check accepts them; task 020 removes them with the lines.
 
 Gates:
 
 - `./bin/dev build` — passed, 0 errors; restored `TimeWarp.SourceGenerators/1.0.0-beta.21`; no TWA0023/TWA0053/TWA0054 diagnostics in the output.
 - `dotnet run --file tests/dev-cli/heroicons-version.extract-upstream.cs` — passed, 6/6 (this repo's `dev test` takes no file arguments).
 - `dotnet run --file tools/dev-cli/dev.cs -- --capabilities` — compiled and ran on Nuru 4.0.0-beta.20, exit 0.
+- Fix pass (review round 1 M1): `./bin/dev build` — passed, 0 errors. Baseline JSON parses. No test file covers the baseline; the host audit runs `analyzer-suppressions`.
 - `./bin/dev deps check` — not available in this repo's dev CLI.
 - `ganda repo audit` — left to the host audit step.
 
