@@ -42,11 +42,24 @@ dotnet_diagnostic.TWA0054.severity = none # task 020 removes: dated text in regi
 The `.editorconfig` change is the approved exception for this task. It is not an audit
 downgrade to argue about.
 
+## Goal (implementer restatement)
+
+Move the repo's `TimeWarp.SourceGenerators` pin from 1.0.0-beta.17 to the newest release on
+nuget.org (1.0.0-beta.21) so `package-pin-currency` stops failing the audit. Because beta.21
+turns TWA0023, TWA0053 and TWA0054 on, switch those three off in `.editorconfig` with the
+exact block the task gives, each line naming task 020 as the cleanup. No source fixes for those
+rules here. Other stale TimeWarp pins may ride along when they build clean.
+
+Acceptance: the pin is beta.21 or later; `.editorconfig` carries the three `none` lines naming
+task 020 (and no older duplicate line for those rules); `./bin/dev build` passes with no source
+changes for the three rules; the covering tests pass; the host audit shows
+`package-pin-currency` green.
+
 ## Checklist
 
-- [ ] `TimeWarp.SourceGenerators` is pinned at 1.0.0-beta.21 or later
-- [ ] `.editorconfig` has the three `none` lines, each naming task 020
-- [ ] `./bin/dev build` and the tests pass with no source changes for these three rules
+- [x] `TimeWarp.SourceGenerators` is pinned at 1.0.0-beta.21 or later
+- [x] `.editorconfig` has the three `none` lines, each naming task 020
+- [x] `./bin/dev build` and the tests pass with no source changes for these three rules
 - [ ] `ganda repo audit` passes, with `package-pin-currency` green
 
 ## Session
@@ -56,3 +69,29 @@ downgrade to argue about.
 ## Notes
 
 Other stale pins the audit names can be bumped in the same change when they build clean.
+
+## Results
+
+Bumps `TimeWarp.SourceGenerators` from 1.0.0-beta.17 to 1.0.0-beta.21 (latest on nuget.org) so
+`package-pin-currency` passes. beta.21 turns TWA0023, TWA0053 and TWA0054 on by default, so
+`.editorconfig` (`[*.cs]` section) now switches those three off with the agreed block; each line
+names task 020, which fixes the findings and removes the lines. `.editorconfig` had no earlier
+severity line for these rules. The other stale TimeWarp pins ride along because they build clean:
+`TimeWarp.Amuru` and `TimeWarp.Amuru.Tools` 3.0.0-beta.11 → beta.12, `TimeWarp.Jaribu`
+1.0.0-beta.18 → beta.20, `TimeWarp.Nuru` and `TimeWarp.Nuru.DevCli` 4.0.0-beta.18 → beta.20.
+No source files changed.
+
+Gates:
+
+- `./bin/dev build` — passed, 0 errors; restored `TimeWarp.SourceGenerators/1.0.0-beta.21`; no TWA0023/TWA0053/TWA0054 diagnostics in the output.
+- `dotnet run --file tests/dev-cli/heroicons-version.extract-upstream.cs` — passed, 6/6 (this repo's `dev test` takes no file arguments).
+- `dotnet run --file tools/dev-cli/dev.cs -- --capabilities` — compiled and ran on Nuru 4.0.0-beta.20, exit 0.
+- `./bin/dev deps check` — not available in this repo's dev CLI.
+- `ganda repo audit` — left to the host audit step.
+
+### How to validate
+
+Smoke: `./bin/dev build`, then `dotnet run --file tests/dev-cli/heroicons-version.extract-upstream.cs`,
+then `ganda repo audit`.
+Expect: the build succeeds with no TWA0023/TWA0053/TWA0054 diagnostics, the test file reports
+6 passed, and the audit's `package-pin-currency` check is green.
