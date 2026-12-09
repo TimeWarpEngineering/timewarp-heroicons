@@ -11,8 +11,6 @@
 // Any missing input or non-2xx response is one clear error line plus a non-zero exit code.
 #endregion
 
-using System.Net.Http.Headers;
-
 namespace DevCli.Commands;
 
 [NuruRoute("workflow-keepalive", Description = "Re-enable a GitHub Actions workflow to reset its 60-day inactivity timer")]

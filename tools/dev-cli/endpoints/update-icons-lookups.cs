@@ -7,9 +7,6 @@
 // a non-zero exit code; callers get null and stop.
 #endregion
 
-using System.Net;
-using System.Net.Http.Headers;
-
 namespace DevCli.Commands;
 
 internal sealed partial class UpdateIconsCommand
