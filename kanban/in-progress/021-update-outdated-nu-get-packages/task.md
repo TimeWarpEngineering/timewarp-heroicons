@@ -72,6 +72,10 @@ off. The dev CLI had three TW0007 warnings on master too (`System.Net` and
 `workflow-keepalive-command.cs`); those usings moved to `tools/dev-cli/global-usings.cs`, so
 the dev CLI now compiles with no warnings. No `.editorconfig` change and no follow-up task.
 
+### Review
+
+Rounds: 1. Roster: general. Effort: 1. Round 1 raised no issues. Final counts: bug 0 open / 0 fixed / 0 wontfix; suggestion 0; nit 0. Disposition: clean. No wontfix and no escalation. Paths: `review/review-framework.md`, `review/round-1/merged.md`, `review/disposition.md`.
+
 ### How to validate
 
 Smoke:
@@ -100,6 +104,12 @@ Gate record (2026-12-09):
 
 - Created: 16471ce3-7262-4093-81f4-c2c1441a8f3e (2026-12-09)
 - Implement oracle: implemented by implementer-claude (claude, vendor anthropic, model claude-opus-5-5, response model claude-opus-5-5), session e40d7a7c-90bd-4bdb-b634-e8d0ac7bc7b2, max-turns 500, Done — 2026-12-09T08:42:33Z
+- Review oracle: round 1 by general (grok, vendor xai, model grok-4.7), print-mode, session id not exposed by this launch, effort 1, turn cap 80, disposition clean (0 findings) — 2026-12-09
+- Review oracle: review by reviewer-grok (grok, vendor xai, model grok-4.7, response model grok-4.7-build), session 01a259f7-fbbe-7833-b5d2-1c98d1b683a9, max-turns 80, artifacts general.md, merged.md, disposition.md — 2026-12-09T08:45:52Z
+
+## Review
+
+- Round 1: Done
 
 ## Notes
 
