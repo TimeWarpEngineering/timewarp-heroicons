@@ -26,10 +26,30 @@ Bump each pin in `Directory.Packages.props` to the version below.
   otherwise turn the rule off in `.editorconfig` with a reason and name a follow-up task
   in Results.
 - After changing the Nuru pins, rebuild the dev CLI (self-install) before using `./bin/dev`.
+- Bump the package version in `source/Directory.Build.props` from `2.2.0.1-beta.1` to
+  `2.2.0.1-beta.2`. Tag `v2.2.0.1-beta.1` is already released. Do not tag or release here.
+
+## Goal (implementer restatement)
+
+Move seven NuGet pins in `Directory.Packages.props` to their patch-level targets: the three
+Microsoft.AspNetCore.Components packages to 11.0.1, TimeWarp.Build.Tasks to 2.0.1-beta.3,
+TimeWarp.Nuru and TimeWarp.Nuru.DevCli to 4.0.0-beta.21, and TimeWarp.SourceGenerators to
+1.0.0-beta.22. Only Components.Web ships to package consumers.
+
+Acceptance:
+- The seven pins carry the target versions, and no other file carries a version.
+- The dev CLI is rebuilt (self-install) against the new Nuru pins before `./bin/dev` is used.
+- `./bin/dev build` is clean. TWA0023, TWA0053, TWA0054 stay off. Any new diagnostic from
+  the new analyzers is fixed if small, otherwise turned off in `.editorconfig` with a reason
+  and a follow-up task named in Results.
+- The test files covering the change pass (no test file edited; CI runs the full suite).
+- `ganda nuget outdated` reports nothing outdated.
+- `source/Directory.Build.props` carries `<Version>2.2.0.1-beta.2</Version>`.
 
 ## Checklist
 
 - [ ] Bump the seven pins in `Directory.Packages.props`
+- [ ] Bump `<Version>` in `source/Directory.Build.props` to `2.2.0.1-beta.2`
 - [ ] Rebuild the dev CLI against Nuru / DevCli beta.21
 - [ ] `./bin/dev build` is clean
 - [ ] `./bin/dev test` passes
@@ -43,3 +63,6 @@ Bump each pin in `Directory.Packages.props` to the version below.
 ## Notes
 
 Source: `ganda nuget outdated` run by Steven on 2026-12-09.
+
+Version bump added by Steven on 2026-12-09 ("bump the version as part of it"), after the
+first walk started. That walk was stopped 38s into implement and relaunched with this spec.
