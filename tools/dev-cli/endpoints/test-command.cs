@@ -32,11 +32,11 @@ internal sealed class TestCommand : ICommand<Unit>
       Command = command;
       Ct = ct;
 
-      if (!FindRepoRoot()) return Value;
-      if (!await TestAsync()) return Value;
+      if (!FindRepoRoot()) return Unit.Value;
+      if (!await TestAsync()) return Unit.Value;
 
       Terminal.WriteLine("\nTests completed successfully!".Green());
-      return Value;
+      return Unit.Value;
     }
 
     private bool FindRepoRoot()

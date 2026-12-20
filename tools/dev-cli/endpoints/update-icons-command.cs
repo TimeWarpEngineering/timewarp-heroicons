@@ -67,7 +67,7 @@ internal sealed partial class UpdateIconsCommand : ICommand<Unit>
       {
         Terminal.WriteErrorLine("Error: could not find repository root.");
         Environment.ExitCode = 1;
-        return Value;
+        return Unit.Value;
       }
 
       // Every scheduled --pr run warns, so the missing PAT shows up before an upstream release needs it.
@@ -77,7 +77,7 @@ internal sealed partial class UpdateIconsCommand : ICommand<Unit>
       string currentVersion = ReadVersion(propsPath);
       string currentUpstream = ExtractUpstreamVersion(currentVersion);
       string? latestUpstream = await FetchLatestHeroiconsVersionAsync(ct);
-      if (latestUpstream is null) return Value;
+      if (latestUpstream is null) return Unit.Value;
 
       Terminal.WriteLine($"Package version (props):   {currentVersion}");
       Terminal.WriteLine($"Current heroicons version: {currentUpstream}");
@@ -87,7 +87,7 @@ internal sealed partial class UpdateIconsCommand : ICommand<Unit>
       if (comparison == 0)
       {
         await ReportPublishStateAsync(currentVersion, aheadOfUpstream: false, ct);
-        return Value;
+        return Unit.Value;
       }
 
       if (comparison > 0)
@@ -95,7 +95,7 @@ internal sealed partial class UpdateIconsCommand : ICommand<Unit>
         Terminal.WriteLine(
           $"Props pin {currentUpstream} is ahead of the latest heroicons release {latestUpstream}. Nothing to sync; check source/Directory.Build.props.".Yellow());
         await ReportPublishStateAsync(currentVersion, aheadOfUpstream: true, ct);
-        return Value;
+        return Unit.Value;
       }
 
       string newVersion = BumpPackageVersion(currentVersion, latestUpstream);
@@ -105,39 +105,39 @@ internal sealed partial class UpdateIconsCommand : ICommand<Unit>
       if (command.Pr)
       {
         string? openPr = await FindOpenPullRequestAsync(repoRoot, branch, ct);
-        if (openPr is null) return Value; // lookup failed; error already reported
+        if (openPr is null) return Unit.Value; // lookup failed; error already reported
         if (openPr.Length > 0)
         {
           Terminal.WriteLine($"Sync PR for heroicons {latestUpstream} is already open: {openPr}".Yellow());
           Terminal.WriteLine("Merge it, then publish a GitHub release v" + newVersion + " to ship the package.");
-          return Value;
+          return Unit.Value;
         }
 
-        if (!await RunGitAsync(repoRoot, ct, "checkout", "-B", branch)) return Value;
+        if (!await RunGitAsync(repoRoot, ct, "checkout", "-B", branch)) return Unit.Value;
       }
 
       string cloneDir = Path.Combine(Path.GetTempPath(), $"heroicons-{latestUpstream}-{Guid.NewGuid():N}");
 
       try
       {
-        if (!await CloneHeroiconsAsync(latestUpstream, cloneDir, ct)) return Value;
-        if (!await TransformIconsAsync(repoRoot, cloneDir, ct)) return Value;
+        if (!await CloneHeroiconsAsync(latestUpstream, cloneDir, ct)) return Unit.Value;
+        if (!await TransformIconsAsync(repoRoot, cloneDir, ct)) return Unit.Value;
 
         UpdateVersion(propsPath, newVersion);
         UpdateReleases(repoRoot, newVersion, latestUpstream);
 
-        if (!await BuildAsync(repoRoot, ct)) return Value;
-        if (!await TestAsync(repoRoot, ct)) return Value;
+        if (!await BuildAsync(repoRoot, ct)) return Unit.Value;
+        if (!await TestAsync(repoRoot, ct)) return Unit.Value;
 
         if (!command.Pr)
         {
           Terminal.WriteLine($"\nRegenerated icons for heroicons {latestUpstream} (package {newVersion}) in the working tree.".Green());
           Terminal.WriteLine("Nothing was committed. Run with --pr to open a sync PR.");
-          return Value;
+          return Unit.Value;
         }
 
         string? prUrl = await CommitPushAndOpenPrAsync(repoRoot, branch, baseBranch, latestUpstream, newVersion, ct);
-        if (prUrl is null) return Value;
+        if (prUrl is null) return Unit.Value;
 
         if (command.AutoMerge)
         {
@@ -154,7 +154,7 @@ internal sealed partial class UpdateIconsCommand : ICommand<Unit>
         }
       }
 
-      return Value;
+      return Unit.Value;
     }
 
     private static string ReadVersion(string propsPath)

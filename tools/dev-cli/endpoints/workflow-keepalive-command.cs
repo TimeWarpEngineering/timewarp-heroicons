@@ -69,7 +69,7 @@ internal sealed class WorkflowKeepaliveCommand : ICommand<Unit>
         if (response.IsSuccessStatusCode)
         {
           Terminal.WriteLine($"Workflow {workflow} in {repo} is enabled; its inactivity timer is reset ({(int)response.StatusCode}).".Green());
-          return Value;
+          return Unit.Value;
         }
 
         string body = (await response.Content.ReadAsStringAsync(ct)).Trim();
@@ -100,7 +100,7 @@ internal sealed class WorkflowKeepaliveCommand : ICommand<Unit>
     {
       Terminal.WriteErrorLine($"Error: workflow keepalive failed: {message}".Red());
       Environment.ExitCode = 1;
-      return Value;
+      return Unit.Value;
     }
   }
 }
