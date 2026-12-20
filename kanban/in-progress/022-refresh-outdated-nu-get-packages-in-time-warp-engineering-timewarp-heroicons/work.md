@@ -72,3 +72,7 @@ Expect:
 - self-install restores without NU1605, compiles without CS0229 or warnings, and installs `bin/dev`.
 - `./bin/dev build` reports "Build completed successfully!" with 0 errors.
 - `--capabilities` lists the build, test, update-icons, verify-samples, and workflow endpoints.
+
+## Session
+
+- Implement oracle: implemented by implementer-claude (claude, vendor anthropic, model claude-opus-5-5, response model claude-opus-5-5), session d6cb5c6d-2938-449e-b27c-4e92b7bfb647, max-turns 500, Done — 2026-12-20T15:13:23Z
