@@ -18,7 +18,6 @@ global using System.Xml.Linq;
 
 global using TimeWarp.Nuru;
 global using TimeWarp.Mediator;
-global using static TimeWarp.Mediator.Unit;
 global using TimeWarp.Amuru;
 global using TimeWarp.Terminal;
 global using DevCli;

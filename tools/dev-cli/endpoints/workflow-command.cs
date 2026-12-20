@@ -52,7 +52,7 @@ internal sealed class WorkflowCommand : ICommand<Unit>
       {
         Terminal.WriteErrorLine("Error: could not find repository root.");
         Environment.ExitCode = 1;
-        return Value;
+        return Unit.Value;
       }
 
       RepoRoot = root;
@@ -66,19 +66,19 @@ internal sealed class WorkflowCommand : ICommand<Unit>
 
       if (mode == CiMode.Release)
       {
-        if (!VerifyReleaseTag(command.ReleaseTag)) return Value;
+        if (!VerifyReleaseTag(command.ReleaseTag)) return Unit.Value;
         await RunReleaseWorkflowAsync(command.ApiKey, ct);
       }
       else
       {
         PullRequestBuildDecision decision = await PullRequestBuildClassifier.DecideAsync(RepoRoot, ct);
         Terminal.WriteLine(decision.Message);
-        if (!decision.RequiresBuild) return Value;
+        if (!decision.RequiresBuild) return Unit.Value;
 
         await RunPrWorkflowAsync(ct);
       }
 
-      return Value;
+      return Unit.Value;
     }
 
     private CiMode DetermineMode(string? explicitMode)
