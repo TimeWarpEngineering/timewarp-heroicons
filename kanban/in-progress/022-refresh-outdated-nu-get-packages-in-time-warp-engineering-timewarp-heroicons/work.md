@@ -104,3 +104,4 @@ Expect:
 
 - Implement oracle: implemented by implementer-claude (claude, vendor anthropic, model claude-opus-5-5, response model claude-opus-5-5), session d6cb5c6d-2938-449e-b27c-4e92b7bfb647, max-turns 500, Done — 2026-12-20T15:13:23Z
 - Review oracle: review by reviewer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 80), artifacts verdict.json — 2026-12-20T15:14:41Z
+- Implement oracle: implement-fix-2 by implementer-claude (claude, vendor anthropic, model claude-opus-5-5, response model claude-opus-5-5), session 8ff7e171-e5b4-4439-a3ad-09927c664964, max-turns 500, Done — 2026-12-20T15:16:44Z
