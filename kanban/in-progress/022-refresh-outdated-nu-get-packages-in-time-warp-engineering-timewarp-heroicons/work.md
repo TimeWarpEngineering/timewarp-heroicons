@@ -11,6 +11,10 @@
 - Hand-fix only the ids it reports with no code fix and the sites it leaves; hand-fix ids whose fix deletes text (e.g. TWA0053).
 - Edit Directory.Packages.props in this repo only.
 
+## Review
+
+- Round 1: Blocked — open M1
+
 ## Notes
 
 - After the pin bump, the dev-cli self-install failed restore with NU1605: Nuru 4.0.0-beta.26 depends on
@@ -37,6 +41,8 @@
   The host audit applies the same fix. No release or tag is cut.
 
 ## Results
+
+Round 1 review (general, effort 1) requests a fix pass for M1. One bug is open, with no suggestions or nits. The Jaribu pin changed without a recorded reason or validation of its runfile consumer. See [framework](review/review-framework.md) and [round 1 review](review/round-1/merged.md).
 
 TimeWarp.Nuru and TimeWarp.Nuru.DevCli go from 4.0.0-beta.21 to 4.0.0-beta.26 in `Directory.Packages.props`.
 The new Nuru needs TimeWarp.Amuru >= 3.0.0-beta.15, so Amuru and Amuru.Tools also go from 3.0.0-beta.12 to 3.0.0-beta.15.
@@ -75,4 +81,7 @@ Expect:
 
 ## Session
 
+- Round 1 review by Codex (general, effort 1, uncapped) with read-only validation assistance from gpt-6-luna.
+
 - Implement oracle: implemented by implementer-claude (claude, vendor anthropic, model claude-opus-5-5, response model claude-opus-5-5), session d6cb5c6d-2938-449e-b27c-4e92b7bfb647, max-turns 500, Done — 2026-12-20T15:13:23Z
+- Review oracle: review by reviewer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 80), artifacts verdict.json — 2026-12-20T15:14:41Z
