@@ -14,6 +14,12 @@
 ## Review
 
 - Round 1: Blocked — open M1
+- Fix pass 1 (M1): TimeWarp.Jaribu stays at 1.0.0-beta.23. Its source is `ganda repo audit --fix`, not the Nuru
+  bump: the `package-pin-currency` check bumps it. Fix pass 1 restored 1.0.0-beta.20, and the next
+  `ganda repo audit --fix` set it back to 1.0.0-beta.23 ("Bumped TimeWarp.Jaribu 1.0.0-beta.23"). The host audit
+  node would do the same. By the audit-fixes-are-policy rule, beta.23 is the baseline. Jaribu's only consumer is
+  tests/dev-cli/Directory.Build.props, a runfile outside the solution. That runfile,
+  tests/dev-cli/heroicons-version.extract-upstream.cs, passes on beta.23 (and on beta.20).
 
 ## Notes
 
@@ -39,10 +45,13 @@
 - Original: "Do not change <Version> in source/Directory.Build.props: the wave merges this task and does not release this repo."
   Change: `<Version>` goes 2.2.0.1-beta.2 -> 2.2.0.1-beta.3, applied by `ganda repo audit --fix` (`released-version`).
   The host audit applies the same fix. No release or tag is cut.
+- Original: "Filter: TimeWarp.Nuru*" (no other package listed)
+  Change: TimeWarp.Jaribu also goes 1.0.0-beta.20 -> 1.0.0-beta.23. `ganda repo audit --fix` makes this bump
+  (`package-pin-currency`), and the host audit makes it again. It is test-only: tests/dev-cli runfiles.
 
 ## Results
 
-Round 1 review (general, effort 1) requests a fix pass for M1. One bug is open, with no suggestions or nits. The Jaribu pin changed without a recorded reason or validation of its runfile consumer. See [framework](review/review-framework.md) and [round 1 review](review/round-1/merged.md).
+Round 1 review found one bug (M1): the Jaribu pin changed to 1.0.0-beta.23, outside the TimeWarp.Nuru* filter, with no reason given and no test of its runfile consumer. The audit's `package-pin-currency` check makes that bump, so it stays (see Spec corrections). Its runfile test passes on beta.23. See [framework](review/review-framework.md) and [round 1 review](review/round-1/merged.md).
 
 TimeWarp.Nuru and TimeWarp.Nuru.DevCli go from 4.0.0-beta.21 to 4.0.0-beta.26 in `Directory.Packages.props`.
 The new Nuru needs TimeWarp.Amuru >= 3.0.0-beta.15, so Amuru and Amuru.Tools also go from 3.0.0-beta.12 to 3.0.0-beta.15.
@@ -65,18 +74,28 @@ Gates run:
 - Test files: none added or edited. No test covers the edited command files:
   `tests/dev-cli/heroicons-version.extract-upstream.cs` compiles only `tools/dev-cli/services/heroicons-version.cs`.
   CI runs the full suite.
-- `ganda repo audit --fix`: pass, 45 passed, 0 failed, 1 warning (`ci-code-coverage`, which predates this task).
+- Fix pass 1 (M1):
+  - `./bin/dev build` (Jaribu at beta.20): exit 0, 0 errors, the same 15 pre-existing warnings. No project in the
+    solution references Jaribu, so the pin does not change this build.
+  - `dotnet run --file tests/dev-cli/heroicons-version.extract-upstream.cs` (Jaribu beta.20): exit 0, 6 passed, 0 failed.
+  - `ganda repo audit --fix`: pass, 45 passed, 0 failed, 1 warning (`ci-code-coverage`, which predates this task).
+    `package-pin-currency` moved Jaribu back to 1.0.0-beta.23.
+  - `dotnet run --file tests/dev-cli/heroicons-version.extract-upstream.cs` (Jaribu beta.23, final tree): exit 0,
+    6 passed, 0 failed.
+- `ganda repo audit --fix` (implement pass): pass, 45 passed, 0 failed, 1 warning (`ci-code-coverage`, which predates this task).
   It bumped `<Version>` to 2.2.0.1-beta.3, and that bump is committed.
 
 Smoke:
 
 - `dotnet run --file tools/dev-cli/dev.cs -- self-install`, then `./bin/dev build`.
 - `./bin/dev --capabilities`
+- `dotnet run --file tests/dev-cli/heroicons-version.extract-upstream.cs`
 
 Expect:
 
 - self-install restores without NU1605, compiles without CS0229 or warnings, and installs `bin/dev`.
 - `./bin/dev build` reports "Build completed successfully!" with 0 errors.
+- the runfile test reports 6 passed with Jaribu 1.0.0-beta.23.
 - `--capabilities` lists the build, test, update-icons, verify-samples, and workflow endpoints.
 
 ## Session
