@@ -20,7 +20,7 @@
   node would do the same. By the audit-fixes-are-policy rule, beta.23 is the baseline. Jaribu's only consumer is
   tests/dev-cli/Directory.Build.props, a runfile outside the solution. That runfile,
   tests/dev-cli/heroicons-version.extract-upstream.cs, passes on beta.23 (and on beta.20).
-
+- Round 2: Done
 ## Notes
 
 - After the pin bump, the dev-cli self-install failed restore with NU1605: Nuru 4.0.0-beta.26 depends on
@@ -50,6 +50,8 @@
   (`package-pin-currency`), and the host audit makes it again. It is test-only: tests/dev-cli runfiles.
 
 ## Results
+
+Review disposition after two rounds (general, effort 1) is **clean**. M1 is fixed. The audit record explains the Jaribu pin and all six runfile tests passed on beta.23. Final counts are one fixed bug, no suggestions or nits, and no open or waived findings. See the [framework](review/review-framework.md), [round 2 review](review/round-2/merged.md), and [verdict](review/round-2/verdict.json).
 
 Round 1 review found one bug (M1): the Jaribu pin changed to 1.0.0-beta.23, outside the TimeWarp.Nuru* filter, with no reason given and no test of its runfile consumer. The audit's `package-pin-currency` check makes that bump, so it stays (see Spec corrections). Its runfile test passes on beta.23. See [framework](review/review-framework.md) and [round 1 review](review/round-1/merged.md).
 
@@ -99,6 +101,8 @@ Expect:
 - `--capabilities` lists the build, test, update-icons, verify-samples, and workflow endpoints.
 
 ## Session
+
+- Round 2 review by Codex (general, effort 1, uncapped) with read-only validation assistance from gpt-6-luna.
 
 - Round 1 review by Codex (general, effort 1, uncapped) with read-only validation assistance from gpt-6-luna.
 
