@@ -17,7 +17,7 @@
 // (kanban, documentation, ...) it prints its message and the run exits 0. Every other
 // event builds. workflow.yml has no paths filter on pull_request, so every pull request
 // reports CI. Packed files the default rule would skip (readme.md, assets/logo.png) are
-// declared in .timewarp/dev.jsonc under pullRequestBuild.buildPaths. Task 014.
+// declared in .tools/timewarp/dev-cli/dev.jsonc under pullRequestBuild.buildPaths. Task 014.
 #endregion
 
 namespace DevCli.Commands;
