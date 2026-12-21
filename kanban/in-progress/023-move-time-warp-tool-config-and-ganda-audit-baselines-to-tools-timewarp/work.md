@@ -68,3 +68,7 @@ Checks:
 ```
 
 Note: workflow.yml's push filter skips both `.timewarp/` and `.tools/` paths before and after the move, so no filter was widened. The merge commit's push run starts anyway because it touches `tools/**` (the comment edit).
+
+## Session
+
+- Implement oracle: implemented by implementer-claude (claude, vendor anthropic, model claude-opus-5-5, response model claude-opus-5-5), session 5b518a8f-3816-4520-801a-812bbb198c55, max-turns 500, Done — 2026-12-21T08:57:52Z
