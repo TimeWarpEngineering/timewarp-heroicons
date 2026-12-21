@@ -30,3 +30,7 @@ Expect:
 
 - `<Version>2.2.0.1-beta.3</Version>`, unchanged from master.
 - `git diff --stat master...HEAD -- . ':!kanban'` is empty.
+
+## Session
+
+- Implement oracle: implemented by implementer-claude (claude, vendor anthropic, model claude-opus-5-5, response model claude-opus-5-5), session 48c9b741-1327-472f-a4f2-ecd05922a620, max-turns 500, Done — 2026-12-21T16:24:34Z
