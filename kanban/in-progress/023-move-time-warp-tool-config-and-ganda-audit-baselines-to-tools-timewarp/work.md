@@ -69,6 +69,18 @@ Checks:
 
 Note: workflow.yml's push filter skips both `.timewarp/` and `.tools/` paths before and after the move, so no filter was widened. The merge commit's push run starts anyway because it touches `tools/**` (the comment edit).
 
+### Review
+
+Round 1 (general, effort 1) was clean. There were no bugs, suggestions or nits and no open, fixed or wontfix findings. The goal matches task 023. The three renames preserve blobs and modes, and the only other product edit updates a comment. Q5 documents both tools in the linked worktree and Ganda in the fresh clone, as required by revision 2. Q10 and Q11 remain with the host and Flow 273.
+
+The host records the review in `review/review-framework.md`, `review/round-1/merged.md` and `review/round-1/verdict.json`.
+
 ## Session
 
 - Implement oracle: implemented by implementer-claude (claude, vendor anthropic, model claude-opus-5-5, response model claude-opus-5-5), session 5b518a8f-3816-4520-801a-812bbb198c55, max-turns 500, Done — 2026-12-21T08:57:52Z
+- Codex general reviewer, round 1, effort 1, session 01a297d2-a9bd-7291-af87-b03c2dea27ae, uncapped. The references helper searched tracked paths.
+- Review oracle: review by reviewer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 80), artifacts verdict.json — 2026-12-21T08:59:12Z
+
+## Review
+
+- Round 1: Done
