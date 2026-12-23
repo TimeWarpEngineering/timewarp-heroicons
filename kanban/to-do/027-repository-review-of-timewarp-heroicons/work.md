@@ -6,3 +6,4 @@
 
 - Inventory unit: claude-opus-5-6 / ef577d8b-f2f1-4afd-acc0-5f723b81508b (2026-12-23)
 - Boundary `library` unit: claude-opus-5-6 / dba4b91d-2bee-45ae-a2c9-c2e18c1b75ae (2026-12-23)
+- Boundary `icon-sync` unit: claude-opus-5-6 / 7c1eae79-b011-4aea-becf-a53183e3e7b9 (2026-12-23)
