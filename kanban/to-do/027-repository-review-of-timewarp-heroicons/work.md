@@ -9,3 +9,4 @@
 - Boundary `icon-sync` unit: claude-opus-5-6 / 7c1eae79-b011-4aea-becf-a53183e3e7b9 (2026-12-23)
 - Boundary `pipeline` unit: claude-opus-5-6 / ca720561-ada8-41a2-9c9d-37b4be71799d (2026-12-23)
 - Boundary `generator` unit: claude-opus-5-6 / 7aa09d63-fb0a-4d3b-9d63-47c71a64421b (2026-12-23)
+- Boundary `repo-config-docs` unit: claude-opus-5-6 / a3c1348c-4760-41d8-a23a-fb79033e31a1 (2026-12-23)

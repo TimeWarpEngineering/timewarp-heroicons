@@ -20,3 +20,8 @@ are not reviewed. The inventory read files to describe them, which is not a revi
 | `source/timewarp-heroicons/{16,20,24}/**` names, namespaces, root tags, bytes against upstream `v2.2.0` | generator | examined | all 1288 checked by command |
 | `source/timewarp-heroicons/{16,20,24}/**` read by eye | generator | sampled | 3 components in each of the 4 folders |
 | `transform` run, and its behavior on unexpected input | generator | unverified | read in code; not run |
+| `.config/`, `.editorconfig`, `.envrc`, `.githooks/`, `.gitignore`, `.tools/timewarp/ganda/`, `.vscode/`, `BannedSymbols.txt`, `Directory.*.props`, `global.json`, `msbuild/`, both solution files, `documentation/`, `skills/` | repo-config-docs | examined | read in full; the two folders hold only `.gitkeep` |
+| `readme.md`, `releases.md`, `glossary.md`, `license` | repo-config-docs | examined | read in full, compared with the code |
+| `assets/*.png` | repo-config-docs | examined | viewed |
+| `assets/*.svg` | repo-config-docs | sampled | size and references only |
+| opening the `.sln` on Linux; who is emailed for a failed scheduled run | repo-config-docs | unverified | read in the files; not run |

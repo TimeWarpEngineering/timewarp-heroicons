@@ -1,15 +1,15 @@
 # Repository review state
 
-- Phase: boundary-review
+- Phase: synthesis
 - Status: active
-- Next action: review boundary `repo-config-docs` (not started; paths in scope.md, then read inventory.md and architecture.md; read documentation last, for drift)
+- Next action: write `synthesis.md` (not started; all 5 boundaries reviewed): merge duplicates across the boundary files linked in findings.md, raise cross-boundary findings as `RR-x-NN`, and rank
 - Snapshot: 262d323df (see scope.md, Local change identity)
-- Updated: 2026-12-23 by claude-opus-5-6 / 7aa09d63-fb0a-4d3b-9d63-47c71a64421b
+- Updated: 2026-12-23 by claude-opus-5-6 / a3c1348c-4760-41d8-a23a-fb79033e31a1
 
 ## Budgets
 | Budget | Limit | Used |
 |--------|-------|------|
-| Boundary reviews | 5 | 4 |
+| Boundary reviews | 5 | 5 |
 | Files per boundary reviewer | 40 | - |
 | Challenge rounds | 2 | 0 |
 | Debate iterations each | 3 | 0 |
@@ -22,5 +22,6 @@
 - 2026-12-23 boundary icon-sync done, claude-opus-5-6 / 7c1eae79-b011-4aea-becf-a53183e3e7b9 -> boundaries/icon-sync/opus-7c1eae79-b011-4aea-becf-a53183e3e7b9.md
 - 2026-12-23 boundary pipeline done, claude-opus-5-6 / ca720561-ada8-41a2-9c9d-37b4be71799d -> boundaries/pipeline/opus-ca720561-ada8-41a2-9c9d-37b4be71799d.md
 - 2026-12-23 boundary generator done, claude-opus-5-6 / 7aa09d63-fb0a-4d3b-9d63-47c71a64421b -> boundaries/generator/opus-7aa09d63-fb0a-4d3b-9d63-47c71a64421b.md
+- 2026-12-23 boundary repo-config-docs done, claude-opus-5-6 / a3c1348c-4760-41d8-a23a-fb79033e31a1 -> boundaries/repo-config-docs/opus-a3c1348c-4760-41d8-a23a-fb79033e31a1.md
 
 ## Failures
