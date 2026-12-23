@@ -6,3 +6,7 @@ are not reviewed. The inventory read files to describe them, which is not a revi
 | Area | Boundary | Status | Reason |
 |------|----------|--------|--------|
 | `kanban/` | none | skipped | out of scope: task history, read only as provenance |
+| `source/timewarp-heroicons/HeroIconBase.cs`, `_Imports.razor`, `timewarp-heroicons.csproj`, `source/Directory.Build.props` | library | examined | read in full |
+| `tests/sample-app/**` text files | library | examined | read in full |
+| `tests/sample-app/wwwroot/favicon.ico`, `icon-192.png` | library | sampled | size and references only |
+| trimmed publish size, runtime rendering | library | unverified | needs a publish or a run; none was done |
