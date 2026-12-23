@@ -25,3 +25,4 @@ are not reviewed. The inventory read files to describe them, which is not a revi
 | `assets/*.png` | repo-config-docs | examined | viewed |
 | `assets/*.svg` | repo-config-docs | sampled | size and references only |
 | opening the `.sln` on Linux; who is emailed for a failed scheduled run | repo-config-docs | unverified | read in the files; not run |
+| `TimeWarp.Nuru.DevCli` 4.0.0-beta.28 release guard, mode detector, version reader, build classifier (NuGet cache, not in the snapshot) | synthesis | sampled | read the parts RR-icon-sync-02 and RR-x-01 rest on |
