@@ -2,16 +2,16 @@
 
 - Phase: challenge
 - Status: active
-- Next action: challenge round 1 (not started): give every `open` row in findings.md one verdict in `challenge/round-1/<challenger>.md`. Every finding was raised by claude-opus-5-6, so use a different model. For RR-pipeline-01 and RR-icon-sync-02 challenge the restated text in synthesis.md
+- Next action: challenge round 2 (not started): one verdict each on the corrected claims for RR-library-04, RR-pipeline-07, RR-repo-config-docs-03, and RR-x-02 in challenge/round-1/grok-4.7-r1-027.md. Challenger must be a model other than grok-4.7 (round 1 revised them).
 - Snapshot: 262d323df (see scope.md, Local change identity)
-- Updated: 2026-12-23 by claude-opus-5-6 / 41959661-1ec0-4b85-b34d-78caccf016ee
+- Updated: 2026-12-23 by grok-4.7 / r1-027
 
 ## Budgets
 | Budget | Limit | Used |
 |--------|-------|------|
 | Boundary reviews | 5 | 5 |
 | Files per boundary reviewer | 40 | - |
-| Challenge rounds | 2 | 0 |
+| Challenge rounds | 2 | 1 |
 | Debate iterations each | 3 | 0 |
 | Launcher units per run | 24 | - |
 
@@ -24,5 +24,6 @@
 - 2026-12-23 boundary generator done, claude-opus-5-6 / 7aa09d63-fb0a-4d3b-9d63-47c71a64421b -> boundaries/generator/opus-7aa09d63-fb0a-4d3b-9d63-47c71a64421b.md
 - 2026-12-23 boundary repo-config-docs done, claude-opus-5-6 / a3c1348c-4760-41d8-a23a-fb79033e31a1 -> boundaries/repo-config-docs/opus-a3c1348c-4760-41d8-a23a-fb79033e31a1.md
 - 2026-12-23 synthesis done, claude-opus-5-6 / 41959661-1ec0-4b85-b34d-78caccf016ee -> synthesis.md
+- 2026-12-23 challenge round 1 done, grok-4.7 / r1-027 -> challenge/round-1/grok-4.7-r1-027.md
 
 ## Failures

@@ -21,8 +21,8 @@ are not reviewed. The inventory read files to describe them, which is not a revi
 | `source/timewarp-heroicons/{16,20,24}/**` read by eye | generator | sampled | 3 components in each of the 4 folders |
 | `transform` run, and its behavior on unexpected input | generator | unverified | read in code; not run |
 | `.config/`, `.editorconfig`, `.envrc`, `.githooks/`, `.gitignore`, `.tools/timewarp/ganda/`, `.vscode/`, `BannedSymbols.txt`, `Directory.*.props`, `global.json`, `msbuild/`, both solution files, `documentation/`, `skills/` | repo-config-docs | examined | read in full; the two folders hold only `.gitkeep` |
-| `readme.md`, `releases.md`, `glossary.md`, `license` | repo-config-docs | examined | read in full, compared with the code |
+| `readme.md`, `releases.md`, `glossary.md`, `license` | repo-config-docs | examined | read in full, compared with the code; challenge round 1 re-checked the gallery pages and the two links |
 | `assets/*.png` | repo-config-docs | examined | viewed |
 | `assets/*.svg` | repo-config-docs | sampled | size and references only |
 | opening the `.sln` on Linux; who is emailed for a failed scheduled run | repo-config-docs | unverified | read in the files; not run |
-| `TimeWarp.Nuru.DevCli` 4.0.0-beta.28 release guard, mode detector, version reader, build classifier (NuGet cache, not in the snapshot) | synthesis | sampled | read the parts RR-icon-sync-02 and RR-x-01 rest on |
+| `TimeWarp.Nuru.DevCli` 4.0.0-beta.28 release guard, mode detector, version reader, build classifier (NuGet cache, not in the snapshot) | synthesis | sampled | synthesis read the parts RR-icon-sync-02 and RR-x-01 rest on; challenge round 1 re-read `props-version-reader.cs`, `ci-mode.cs`, the SelectReleaseTarget comments in `release-guard.cs`, and the `NuGetVersionService` method names |

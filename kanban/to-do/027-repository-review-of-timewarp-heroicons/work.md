@@ -11,3 +11,4 @@
 - Boundary `generator` unit: claude-opus-5-6 / 7aa09d63-fb0a-4d3b-9d63-47c71a64421b (2026-12-23)
 - Boundary `repo-config-docs` unit: claude-opus-5-6 / a3c1348c-4760-41d8-a23a-fb79033e31a1 (2026-12-23)
 - Synthesis unit: claude-opus-5-6 / 41959661-1ec0-4b85-b34d-78caccf016ee (2026-12-23)
+- Challenge round 1: grok-4.7 / r1-027 (2026-12-23)
