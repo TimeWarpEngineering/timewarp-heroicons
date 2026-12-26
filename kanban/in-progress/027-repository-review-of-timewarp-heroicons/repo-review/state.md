@@ -1,5 +1,41 @@
 # Repository review state
 
+- Decisions: unknown
+- Verification: awaiting RR-library-01, RR-library-02, RR-library-03, RR-library-04, RR-library-05, RR-icon-sync-01, RR-icon-sync-02, RR-icon-sync-03, RR-icon-sync-04, RR-icon-sync-05, RR-icon-sync-06, RR-pipeline-01, RR-pipeline-02, RR-pipeline-03, RR-pipeline-04, RR-pipeline-06, RR-pipeline-07, RR-generator-01, RR-generator-02, RR-generator-03, RR-repo-config-docs-02, RR-repo-config-docs-03, RR-repo-config-docs-04, RR-repo-config-docs-05, RR-x-01, RR-x-02 (not double-checked: 0, correction not confirmed: 4)
+- Coverage: partial (see coverage.md)
+- Delivery: incomplete
+- Correction not confirmed: 4 RR-library-04, RR-pipeline-07, RR-repo-config-docs-03, RR-x-02
+- Not double-checked: 0
+- Revised RR-x-02: grok-4.7
+- Verified RR-x-02 round 1: Revise grok-4.7 challenge/round-1/grok-4.7-r1-027.md#RR-x-02
+- Verified RR-x-01 round 1: Uphold grok-4.7 challenge/round-1/grok-4.7-r1-027.md#RR-x-01
+- Verified RR-repo-config-docs-05 round 1: Uphold grok-4.7 challenge/round-1/grok-4.7-r1-027.md#RR-repo-config-docs-05
+- Verified RR-repo-config-docs-04 round 1: Uphold grok-4.7 challenge/round-1/grok-4.7-r1-027.md#RR-repo-config-docs-04
+- Revised RR-repo-config-docs-03: grok-4.7
+- Verified RR-repo-config-docs-03 round 1: Revise grok-4.7 challenge/round-1/grok-4.7-r1-027.md#RR-repo-config-docs-03
+- Verified RR-repo-config-docs-02 round 1: Uphold grok-4.7 challenge/round-1/grok-4.7-r1-027.md#RR-repo-config-docs-02
+- Verified RR-generator-03 round 1: Uphold grok-4.7 challenge/round-1/grok-4.7-r1-027.md#RR-generator-03
+- Verified RR-generator-02 round 1: Uphold grok-4.7 challenge/round-1/grok-4.7-r1-027.md#RR-generator-02
+- Verified RR-generator-01 round 1: Uphold grok-4.7 challenge/round-1/grok-4.7-r1-027.md#RR-generator-01
+- Revised RR-pipeline-07: grok-4.7
+- Verified RR-pipeline-07 round 1: Revise grok-4.7 challenge/round-1/grok-4.7-r1-027.md#RR-pipeline-07
+- Verified RR-pipeline-06 round 1: Uphold grok-4.7 challenge/round-1/grok-4.7-r1-027.md#RR-pipeline-06
+- Verified RR-pipeline-04 round 1: Uphold grok-4.7 challenge/round-1/grok-4.7-r1-027.md#RR-pipeline-04
+- Verified RR-pipeline-03 round 1: Uphold grok-4.7 challenge/round-1/grok-4.7-r1-027.md#RR-pipeline-03
+- Verified RR-pipeline-02 round 1: Uphold grok-4.7 challenge/round-1/grok-4.7-r1-027.md#RR-pipeline-02
+- Verified RR-pipeline-01 round 1: Uphold grok-4.7 challenge/round-1/grok-4.7-r1-027.md#RR-pipeline-01
+- Verified RR-icon-sync-06 round 1: Uphold grok-4.7 challenge/round-1/grok-4.7-r1-027.md#RR-icon-sync-06
+- Verified RR-icon-sync-05 round 1: Uphold grok-4.7 challenge/round-1/grok-4.7-r1-027.md#RR-icon-sync-05
+- Verified RR-icon-sync-04 round 1: Uphold grok-4.7 challenge/round-1/grok-4.7-r1-027.md#RR-icon-sync-04
+- Verified RR-icon-sync-03 round 1: Uphold grok-4.7 challenge/round-1/grok-4.7-r1-027.md#RR-icon-sync-03
+- Verified RR-icon-sync-02 round 1: Uphold grok-4.7 challenge/round-1/grok-4.7-r1-027.md#RR-icon-sync-02
+- Verified RR-icon-sync-01 round 1: Uphold grok-4.7 challenge/round-1/grok-4.7-r1-027.md#RR-icon-sync-01
+- Verified RR-library-05 round 1: Uphold grok-4.7 challenge/round-1/grok-4.7-r1-027.md#RR-library-05
+- Revised RR-library-04: grok-4.7
+- Verified RR-library-04 round 1: Revise grok-4.7 challenge/round-1/grok-4.7-r1-027.md#RR-library-04
+- Verified RR-library-03 round 1: Uphold grok-4.7 challenge/round-1/grok-4.7-r1-027.md#RR-library-03
+- Verified RR-library-02 round 1: Uphold grok-4.7 challenge/round-1/grok-4.7-r1-027.md#RR-library-02
+- Verified RR-library-01 round 1: Uphold grok-4.7 challenge/round-1/grok-4.7-r1-027.md#RR-library-01
 - Phase: challenge
 - Status: parked
 - Next action: Parked for a person. Challenge round 2 is not started: one verdict each on the corrected claims for RR-library-04, RR-pipeline-07, RR-repo-config-docs-03, and RR-x-02 in challenge/round-1/grok-4.7-r1-027.md. Round 1 (grok-4.7 / r1-027) revised those four; this session is grok-4.7 / park-r2-027 and cannot reach another model. Independence from this session: unavailable. Unblock: set Status to active and set Next action to "challenge round 2 (not started): one verdict each on the corrected claims for RR-library-04, RR-pipeline-07, RR-repo-config-docs-03, and RR-x-02 in challenge/round-1/grok-4.7-r1-027.md. Challenger must be a model other than grok-4.7 (round 1 revised them)." Then resume with --challenger-profile reviewer-claude (claude-opus-5-6), or another profile whose model is not grok-4.7. Do not write challenge/round-2/unavailable.md unless no such reviewer will be available.
