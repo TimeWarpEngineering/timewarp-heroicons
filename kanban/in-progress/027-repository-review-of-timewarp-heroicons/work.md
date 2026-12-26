@@ -56,4 +56,4 @@ Answer: `assets/logo.svg` stays. (Steven, 2026-12-26)
 
 ## Blocked
 
-waiting on Steven: 12 recommendations to decide
+waiting on Steven: decisions recorded, ready to close
