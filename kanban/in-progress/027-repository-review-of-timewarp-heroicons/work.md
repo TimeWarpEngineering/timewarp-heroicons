@@ -13,3 +13,7 @@
 - Synthesis unit: claude-opus-5-6 / 41959661-1ec0-4b85-b34d-78caccf016ee (2026-12-23)
 - Challenge round 1: grok-4.7 / r1-027 (2026-12-23)
 - Challenge round 2 parked: grok-4.7 / park-r2-027 (2026-12-23); harness passed no session uuid; same model revised the four round-2 claims in round 1, so this session recorded independence unavailable and did not verdict them
+
+## Review running
+
+twe-002
