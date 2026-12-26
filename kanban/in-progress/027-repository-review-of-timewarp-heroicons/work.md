@@ -14,6 +14,7 @@
 - Challenge round 1: grok-4.7 / r1-027 (2026-12-23)
 - Challenge round 2 parked: grok-4.7 / park-r2-027 (2026-12-23); harness passed no session uuid; same model revised the four round-2 claims in round 1, so this session recorded independence unavailable and did not verdict them
 - Disposition unit: claude-opus-5-6 / 3472dcb3-5a37-403d-9026-639e1379ef6b (2026-12-26)
+- Recommendations unit: claude-opus-5-6 / e5386f8c-18fe-478b-8bfe-c9954814121e (2026-12-26)
 
 ## Review running
 

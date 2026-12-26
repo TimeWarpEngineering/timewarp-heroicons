@@ -8,10 +8,10 @@
 - Challenge replies this run: 4
 - Challenge calls this run: 4 of 192
 - Verified RR-x-02 round 2: Uphold gpt-6.3-astra challenge/round-2/rr-x-02.md
-- Decisions: six open, none blocks a recommendation (disposition.md, Decisions left to the owner): require HEROICONS_SYNC_TOKEN (RR-icon-sync-01); stable 2.2.0.1 or keep the beta (RR-x-02, RR-repo-config-docs-02); delete releases.md (RR-repo-config-docs-03, RR-icon-sync-05); reason for a separate transform project (RR-generator-01); hand edits to generated icons (RR-generator-03); keep assets/logo.svg (RR-repo-config-docs-04). Effect: each affected task uses the default in that table until the owner answers
+- Decisions: six open, none blocks a recommendation (recommendations.md, Questions for the owner): require HEROICONS_SYNC_TOKEN (RR-icon-sync-01); stable 2.2.0.1 or keep the beta (RR-x-02, RR-repo-config-docs-02); delete releases.md (RR-repo-config-docs-03, RR-icon-sync-05); reason for a separate transform project (RR-generator-01); hand edits to generated icons (RR-generator-03); keep assets/logo.svg (RR-repo-config-docs-04). Effect: each affected task uses the default in that table until the owner answers
 - Verification: complete
 - Coverage: partial (see coverage.md)
-- Delivery: incomplete
+- Delivery: partial
 - Correction not confirmed: 0
 - Not double-checked: 0
 - Revised RR-x-02: grok-4.7
@@ -44,11 +44,11 @@
 - Verified RR-library-03 round 1: Uphold grok-4.7 challenge/round-1/grok-4.7-r1-027.md#RR-library-03
 - Verified RR-library-02 round 1: Uphold grok-4.7 challenge/round-1/grok-4.7-r1-027.md#RR-library-02
 - Verified RR-library-01 round 1: Uphold grok-4.7 challenge/round-1/grok-4.7-r1-027.md#RR-library-01
-- Phase: recommendations
+- Phase: complete
 - Status: active
-- Next action: write recommendations.md (T-numbered task table, then ## Questions for the owner) and proposed-architecture.md from the Accept and Revise rows in disposition.md, using its Revised findings text; fill the Task column in findings.md; then set the phase to complete
+- Next action: none for the review; the owner decides each task in recommendations.md and answers its questions
 - Snapshot: 262d323df (see scope.md, Local change identity)
-- Updated: 2026-12-26 by claude-opus-5-6 / 3472dcb3-5a37-403d-9026-639e1379ef6b
+- Updated: 2026-12-26 by claude-opus-5-6 / e5386f8c-18fe-478b-8bfe-c9954814121e
 
 ## Budgets
 | Budget | Limit | Used |
@@ -71,5 +71,6 @@
 - 2026-12-23 challenge round 1 done, grok-4.7 / r1-027 -> challenge/round-1/grok-4.7-r1-027.md
 - 2026-12-26 challenge round 2 done, gpt-6.3-astra / reviewer-codex (session id not recorded) -> challenge/round-2/rr-library-04.md, rr-pipeline-07.md, rr-repo-config-docs-03.md, rr-x-02.md
 - 2026-12-26 disposition done, claude-opus-5-6 / 3472dcb3-5a37-403d-9026-639e1379ef6b -> disposition.md
+- 2026-12-26 recommendations done, claude-opus-5-6 / e5386f8c-18fe-478b-8bfe-c9954814121e -> recommendations.md, proposed-architecture.md
 
 ## Failures
