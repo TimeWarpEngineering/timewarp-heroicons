@@ -1,5 +1,7 @@
 # Repository review state
 
+- Verification gaps: none
+- Resume gaps: none
 - Verified RR-library-04 round 2: Revise gpt-6.3-astra challenge/round-2/rr-library-04.md
 - Verified RR-pipeline-07 round 2: Revise gpt-6.3-astra challenge/round-2/rr-pipeline-07.md
 - Verified RR-repo-config-docs-03 round 2: Uphold gpt-6.3-astra challenge/round-2/rr-repo-config-docs-03.md
@@ -42,9 +44,9 @@
 - Verified RR-library-03 round 1: Uphold grok-4.7 challenge/round-1/grok-4.7-r1-027.md#RR-library-03
 - Verified RR-library-02 round 1: Uphold grok-4.7 challenge/round-1/grok-4.7-r1-027.md#RR-library-02
 - Verified RR-library-01 round 1: Uphold grok-4.7 challenge/round-1/grok-4.7-r1-027.md#RR-library-01
-- Phase: challenge
+- Phase: disposition
 - Status: active
-- Next action: Parked for a person. Challenge round 2 is not started: one verdict each on the corrected claims for RR-library-04, RR-pipeline-07, RR-repo-config-docs-03, and RR-x-02 in challenge/round-1/grok-4.7-r1-027.md. Round 1 (grok-4.7 / r1-027) revised those four; this session is grok-4.7 / park-r2-027 and cannot reach another model. Independence from this session: unavailable. Unblock: set Status to active and set Next action to "challenge round 2 (not started): one verdict each on the corrected claims for RR-library-04, RR-pipeline-07, RR-repo-config-docs-03, and RR-x-02 in challenge/round-1/grok-4.7-r1-027.md. Challenger must be a model other than grok-4.7 (round 1 revised them)." Then resume with --challenger-profile reviewer-claude (claude-opus-5-6), or another profile whose model is not grok-4.7. Do not write challenge/round-2/unavailable.md unless no such reviewer will be available.
+- Next action: Disposition from host Verified receipts only. Mark verification gaps unverified and continue to recommendations.
 - Snapshot: 262d323df (see scope.md, Local change identity)
 - Updated: 2026-12-23 by grok-4.7 / park-r2-027
 
