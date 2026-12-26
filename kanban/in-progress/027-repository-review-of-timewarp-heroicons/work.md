@@ -22,37 +22,37 @@
 
 | Should the monthly sync fail every month while `HEROICONS_SYNC_TOKEN` is missing, instead of only warning? This reverses a choice in task 009, and it would also make an expired or deleted token visible before a heroicons release needs it. | T11 | Keep the warning. T1 goes ahead either way, and T11 is not done. |
 
-Answer:
+Answer: The sync fails when its token is missing. This replaces the choice in task 009. (Steven, 2026-12-26)
 
 ### Owner question
 
 | Do you want to release `2.2.0.1` as stable before the next heroicons release, or keep the beta line open? Today the newest stable package is 2.2.0 for .NET 10, and the next sync would produce the first stable package that supports only `net11.0`. | T4, T8, T9 | Keep the beta. T4 adds `--prerelease` to the install command, and T9 adds a warning to the sync pull request. If you choose stable, do T8 first, because it changes the public API. |
 
-Answer:
+Answer: The beta line stays open. No stable release now. (Steven, 2026-12-26)
 
 ### Owner question
 
 | May `releases.md` be deleted, with GitHub releases as the only record? It stops at beta.1, and three later versions were published without a section. | T4, T5, T10 | Delete it. If it stays, every version bump has to write a section, and the code that edits it needs tests. |
 
-Answer:
+Answer: `releases.md` is deleted. GitHub releases are the record. (Steven, 2026-12-26)
 
 ### Owner question
 
 | Is there a reason why `tools/transform` is a separate project? No record gives one. | T6 | No reason; move it into the dev CLI. If there is one, keep the project, write the reason in a Design region, and still remove Scriban, the template file, and the path search. |
 
-Answer:
+Answer: The transform moves into the dev CLI. (Steven, 2026-12-26)
 
 ### Owner question
 
 | Are hand edits to the 1288 generated icon files ever allowed? Every sync deletes them without a message. | T6 | No. T6 writes that rule down. |
 
-Answer:
+Answer: The generated icon files are never edited by hand. (Steven, 2026-12-26)
 
 ### Owner question
 
 | Is `assets/logo.svg` the only editable original of the logo? No file outside `kanban/` uses it. | T4 | Keep the file. |
 
-Answer:
+Answer: `assets/logo.svg` stays. (Steven, 2026-12-26)
 
 ## Blocked
 
