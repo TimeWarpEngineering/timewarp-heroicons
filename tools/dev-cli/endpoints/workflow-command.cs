@@ -172,7 +172,7 @@ internal sealed class WorkflowCommand : ICommand<Unit>
     {
       Terminal.WriteLine("Step: Clean");
       int exitCode = await DotNet.Clean(SolutionPath)
-        .WithVerbosity("q")
+        .WithVerbosity(Verbosity.Quiet)
         .WithWorkingDirectory(RepoRoot)
         .RunAsync(ct);
       return ReportFailure(exitCode, "Clean");
