@@ -56,7 +56,7 @@ internal sealed partial class UpdateIconsCommand
 
       Terminal.WriteLine("\nRegenerating Blazor icon components...");
       int exitCode = await DotNet.Run()
-        .WithProject(transformProject)
+        .WithTarget(RunTarget.Project(transformProject))
         .WithArguments(inputPath, outputPath)
         .WithWorkingDirectory(repoRoot)
         .WithNoValidation()

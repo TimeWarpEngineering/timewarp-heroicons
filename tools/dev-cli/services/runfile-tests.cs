@@ -24,7 +24,7 @@ internal static class RunfileTests
     {
       terminal.WriteLine($"Running runfile tests: {Path.GetRelativePath(repoRoot, file)}");
       int exitCode = await DotNet.Run()
-        .WithFile(file)
+        .WithTarget(RunTarget.File(file))
         .WithWorkingDirectory(repoRoot)
         .WithNoValidation()
         .RunAsync(ct);
