@@ -1,0 +1,28 @@
+## Goal (implementer restatement)
+
+Remove the TWA0023, TWA0053, TWA0054 opt-out and fix the repo under TimeWarp.SourceGenerators 1.0.0-beta.21
+- The three `dotnet_diagnostic.TWA00xx.severity = none` lines that name this task are gone from `.editorconfig`
+- The build is clean under TWA0023, TWA0053 and TWA0054 at their default severity
+- The CS1591 choice for shipped projects is made and recorded in `## Results`
+- No public API name changes in a shipped package, or each one is listed in `## Results`
+- `ganda repo audit` passes
+
+## Session
+
+Implementer for task 020 in the claimed worktree.
+- Implement oracle: implemented by implementer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Done — 2027-01-01T10:42:42Z
+
+## Spec corrections
+
+The title names TimeWarp.SourceGenerators 1.0.0-beta.21. The repository already pins 1.0.0-beta.24, so validate the same three rules on that version.
+
+## Results
+
+Restored the default severities for TWA0023, TWA0053 and TWA0054 and removed their suppression baseline entries. Renamed builder and service provider identifiers and moved transformer comments into context regions. The shipped project already has XML documentation generation off, so CS1591 needs no suppression. No public member names changed. The protected HeroIconBase.BuildRenderTree parameter changed from `builder` to `renderTreeBuilder`. Derived callers using named arguments must update that argument.
+
+### How to validate
+
+- Smoke with `./bin/dev build`. Expect zero TWA0023, TWA0053, TWA0054 and CS1591 diagnostics. Passed after fixing four naming and seven comment warnings. The build reported 0 errors and 12 unrelated TW0007, RS0030, IL2110 and IL2111 warnings.
+- `tests/sample-app/client/Program.cs` is the sample entry point and has no `#if !JARIBU_MULTI` guard. It compiled with the solution. CI runs the suite. No standalone runfile covers HeroIconBase or the transformer.
+- Smoke with `dotnet tools/transform/bin/Release/net11.0/transform.dll <input> <output>` on a minimal SVG at `16/solid/check.svg`. Expect CheckIcon.razor in TimeWarp.HeroIcons.Micro.Solid with @attributes=Attributes on the SVG. Passed.
+- `ganda repo audit --fix` passed with 47 checks passed, 0 failed and 6 warnings.
