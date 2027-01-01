@@ -11,6 +11,7 @@ Remove the TWA0023, TWA0053, TWA0054 opt-out and fix the repo under TimeWarp.Sou
 
 Implementer for task 020 in the claimed worktree.
 - Implement oracle: implemented by implementer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Done — 2027-01-01T10:42:42Z
+- Review oracle: review by reviewer-claude (claude, vendor anthropic, model claude-opus-5-6), session not reported, max-turns uncapped (no --max-turns flag; bound 120), artifacts verdict.json — 2027-01-01T10:44:10Z
 
 ## Spec corrections
 
@@ -26,3 +27,7 @@ Restored the default severities for TWA0023, TWA0053 and TWA0054 and removed the
 - `tests/sample-app/client/Program.cs` is the sample entry point and has no `#if !JARIBU_MULTI` guard. It compiled with the solution. CI runs the suite. No standalone runfile covers HeroIconBase or the transformer.
 - Smoke with `dotnet tools/transform/bin/Release/net11.0/transform.dll <input> <output>` on a minimal SVG at `16/solid/check.svg`. Expect CheckIcon.razor in TimeWarp.HeroIcons.Micro.Solid with @attributes=Attributes on the SVG. Passed.
 - `ganda repo audit --fix` passed with 47 checks passed, 0 failed and 6 warnings.
+
+## Review
+
+- Round 1: Blocked — open M1
