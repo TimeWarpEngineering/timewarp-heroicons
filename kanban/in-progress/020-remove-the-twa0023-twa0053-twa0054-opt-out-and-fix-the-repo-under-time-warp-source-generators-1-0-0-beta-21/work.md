@@ -12,6 +12,7 @@ Remove the TWA0023, TWA0053, TWA0054 opt-out and fix the repo under TimeWarp.Sou
 Implementer for task 020 in the claimed worktree.
 - Implement oracle: implemented by implementer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Done — 2027-01-01T10:42:42Z
 - Review oracle: review by reviewer-claude (claude, vendor anthropic, model claude-opus-5-6), session not reported, max-turns uncapped (no --max-turns flag; bound 120), artifacts verdict.json — 2027-01-01T10:44:10Z
+- Implement oracle: implement-fix-2 by implementer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns 500, Done — 2027-01-01T10:48:16Z
 
 ## Spec corrections
 
