@@ -32,7 +32,15 @@ Restored the default severities for TWA0023, TWA0053 and TWA0054 and removed the
 - Smoke with `dotnet tools/transform/bin/Release/net11.0/transform.dll <input> <output>` on a minimal SVG at `16/solid/check.svg`. Expect CheckIcon.razor in TimeWarp.HeroIcons.Micro.Solid with @attributes=Attributes on the SVG. Passed.
 - `ganda repo audit --fix` passed with 47 checks passed, 0 failed and 6 warnings.
 
-## Review
+### Review disposition
 
+- Outcome: clean after 2 rounds. Effort 2, roster `general`.
+- Final counts: bug 0 open, 1 fixed (M1), 0 wontfix. No suggestions or nits.
 - Round 1: Blocked — open M1
 - Fix pass 2 addressed M1 in the CLI and build command. No suppressions or baseline entries added.
+- Round 2: M1 fixed. The reviewer recompiled `tools/dev-cli/dev.cs` with `--no-incremental` and got zero TWA0023, TWA0053 and TWA0054 diagnostics.
+- Records: `review/review-framework.md`, `review/round-1/merged.md`, `review/round-2/merged.md`
+
+## Review
+
+- Round 2: Done
