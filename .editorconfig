@@ -8,7 +8,7 @@ root = true
 #### Core EditorConfig Options ####
 
 # So code cleanup will not run on save.
-[_Imports.cs]
+[_Imports.razor]
 generated_code = true
 
 [*.csproj]
@@ -127,10 +127,6 @@ csharp_style_conditional_delegate_call = true:suggestion
 csharp_style_prefer_null_check_over_type_check = true:warning
 dotnet_style_prefer_null_check_over_type_check = true:warning
 
-# Roslynator specific rules
-roslynator_null_check_style = pattern_matching
-dotnet_diagnostic.RCS1248.severity = warning # Use 'is null' instead of '== null'
-
 # Modifier preferences
 csharp_prefer_static_local_function = true:suggestion
 csharp_preferred_modifier_order = public, private, protected, internal, static, extern, new, virtual, abstract, sealed, override, readonly, unsafe, volatile, async:suggestion
@@ -146,19 +142,14 @@ csharp_style_prefer_primary_constructors = false
 csharp_style_prefer_top_level_statements = false
 
 # Expression-level preferences
-csharp_prefer_simple_default_expression = true
 csharp_prefer_simple_default_expression = true:suggestion
-csharp_style_deconstructed_variable_declaration = true
 csharp_style_implicit_object_creation_when_type_is_apparent = true:warning
-csharp_style_inlined_variable_declaration = true
 csharp_style_pattern_local_over_anonymous_function = true:suggestion
 csharp_style_prefer_index_operator = true:suggestion
 csharp_style_prefer_local_over_anonymous_function = true
-csharp_style_prefer_null_check_over_type_check = true
 csharp_style_prefer_range_operator = true:suggestion
 csharp_style_prefer_tuple_swap = true
 csharp_style_prefer_utf8_string_literals = true
-csharp_style_throw_expression = true
 csharp_style_unused_value_assignment_preference = discard_variable:suggestion
 csharp_style_unused_value_expression_statement_preference = discard_variable:silent
 
@@ -338,95 +329,7 @@ dotnet_diagnostic.CA1034.severity = none
 # CA1308: Normalize strings to uppercase
 dotnet_diagnostic.ca1308.severity = none
 
-# Roslynator configuration - comprehensive settings
-# See Scripts/Documentation/Developer/Reference/RoslynatorRules.md for full rule descriptions
-
-# Documentation comments - disabled for now
-dotnet_diagnostic.RCS1139.severity = none # Add summary element to documentation comment
-dotnet_diagnostic.RCS1140.severity = none # Add exception to documentation comment
-dotnet_diagnostic.RCS1141.severity = none # Add 'param' element to documentation comment
-dotnet_diagnostic.RCS1142.severity = none # Add 'typeparam' element to documentation comment
-dotnet_diagnostic.RCS1181.severity = none # Convert comment to documentation comment
-
-# Expression preferences
-dotnet_diagnostic.RCS1021.severity = none # Use expression-bodied lambda
-dotnet_diagnostic.RCS1238.severity = none # Avoid nested ?: operators
-dotnet_diagnostic.RCS1077.severity = warning # Optimize LINQ method call
-dotnet_diagnostic.RCS1128.severity = warning # Use coalesce expression
-dotnet_diagnostic.RCS1146.severity = warning # Use conditional access
-
-# Naming conventions
-dotnet_diagnostic.RCS1045.severity = none # Rename private field to camel case with underscore
-dotnet_diagnostic.RCS1046.severity = warning # Use 'Async' suffix for async method
-dotnet_diagnostic.RCS1047.severity = warning # Non-asynchronous method name should not end with 'Async'
-
-# Line breaks and formatting
-dotnet_diagnostic.RCS0051.severity = none # Add/remove new line before 'while' in 'do' statement
-dotnet_diagnostic.RCS0052.severity = none # Add/remove new line before equals sign
-dotnet_diagnostic.RCS0036.severity = none # Remove blank line between single-line declarations
-
-# Code quality and best practices
-dotnet_diagnostic.RCS1018.severity = warning # Add/remove accessibility modifiers
-dotnet_diagnostic.RCS1037.severity = warning # Remove trailing white-space
-dotnet_diagnostic.RCS1049.severity = warning # Simplify boolean comparison
-dotnet_diagnostic.RCS1058.severity = warning # Use compound assignment
-dotnet_diagnostic.RCS1089.severity = warning # Use --/++ operator instead of assignment
-dotnet_diagnostic.RCS1090.severity = warning # Add/remove 'ConfigureAwait(false)' call
-dotnet_diagnostic.RCS1104.severity = warning # Simplify conditional expression
-dotnet_diagnostic.RCS1123.severity = none # Add parentheses when necessary
-dotnet_diagnostic.RCS1124.severity = none # Inline local variable - disabled for debugging clarity
-dotnet_diagnostic.RCS1132.severity = warning # Remove redundant overriding member
-dotnet_diagnostic.RCS1133.severity = warning # Remove redundant Dispose/Close call
-dotnet_diagnostic.RCS1134.severity = warning # Remove redundant statement
-dotnet_diagnostic.RCS1175.severity = warning # Unused 'this' parameter
-dotnet_diagnostic.RCS1194.severity = none # Implement exception constructors
-dotnet_diagnostic.RCS1197.severity = warning # Optimize StringBuilder.Append/AppendLine call
-dotnet_diagnostic.RCS1214.severity = warning # Unnecessary interpolated string
-dotnet_diagnostic.RCS1220.severity = warning # Use pattern matching instead of combination of 'is' operator and cast operator
-
-# Performance
-dotnet_diagnostic.RCS1080.severity = warning # Use 'Count/Length' property instead of 'Any' method
-dotnet_diagnostic.RCS1096.severity = warning # Use bitwise operation instead of calling 'HasFlag'
-dotnet_diagnostic.RCS1235.severity = warning # Optimize method call
-
-# Async/await
-dotnet_diagnostic.RCS1174.severity = warning # Remove redundant async/await
-dotnet_diagnostic.RCS1229.severity = warning # Use async/await when necessary
-
-# Collections and LINQ
-dotnet_diagnostic.RCS1072.severity = warning # Remove empty namespace declaration
-dotnet_diagnostic.RCS1112.severity = warning # Combine 'Enumerable.Where' method chain
-dotnet_diagnostic.RCS1113.severity = warning # Use 'string.IsNullOrEmpty' method
-dotnet_diagnostic.RCS1155.severity = warning # Use StringComparison when comparing strings
-
-# Null handling  
-dotnet_diagnostic.RCS1163.severity = warning # Unused parameter
-dotnet_diagnostic.RCS1165.severity = warning # Unconstrained type parameter checked for null
-dotnet_diagnostic.RCS1166.severity = warning # Value type object is never equal to null
-dotnet_diagnostic.RCS1248.severity = warning # Use 'is null' instead of '== null'
-dotnet_diagnostic.RCS1249.severity = warning # Unnecessary null-forgiving operator
-
-# Unity-specific rules (if applicable)
-dotnet_diagnostic.RCS9001.severity = none # Use predefined type
-dotnet_diagnostic.RCS9002.severity = none # Use property instead of field.name
-dotnet_diagnostic.RCS9003.severity = none # Unnecessary conditional access
-
-# Global Usings Analyzer
-
-dotnet_diagnostic.globalusingsanalyzer0001.filename = GlobalUsings.cs
-dotnet_diagnostic.globalusingsanalyzer0002.enabled = true
-dotnet_diagnostic.globalusingsanalyzer0003.severity = warning
-
-# TWA002: Move XML documentation to markdown file
-dotnet_diagnostic.TWA002.severity = silent
-
 # IDE0290: Use primary constructor - disabled per project preference
 dotnet_diagnostic.IDE0290.severity = none
 # TW0007 file-level usings (TimeWarp.SourceGenerators)
 dotnet_diagnostic.TW0007.filename = global-usings.cs
-
-# TimeWarp.SourceGenerators 1.0.0-beta.21 turned TWA0023, TWA0053 and TWA0054 on by default
-# (beta.17 left them off). Off here until task 020 fixes the repo and removes these three lines.
-dotnet_diagnostic.TWA0023.severity = none # task 020 removes: type-stem identifiers
-dotnet_diagnostic.TWA0053.severity = none # task 020 removes: comments outside context regions
-dotnet_diagnostic.TWA0054.severity = none # task 020 removes: dated text in regions

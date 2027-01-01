@@ -1,3 +1,7 @@
+#region Purpose
+// Render an icon with the attributes supplied by its caller.
+#endregion
+
 namespace TimeWarp.HeroIcons;
 
 using Microsoft.AspNetCore.Components;
@@ -13,9 +17,9 @@ public partial class HeroIconBase : IComponent
 
     public HeroIconBase()
     {
-        RenderFragment = delegate (RenderTreeBuilder builder)
+        RenderFragment = delegate (RenderTreeBuilder renderTreeBuilder)
         {
-            BuildRenderTree(builder);
+            BuildRenderTree(renderTreeBuilder);
         };
     }
 
@@ -28,5 +32,5 @@ public partial class HeroIconBase : IComponent
         return Task.CompletedTask;
     }
 
-    protected virtual void BuildRenderTree(RenderTreeBuilder builder) { }
+    protected virtual void BuildRenderTree(RenderTreeBuilder renderTreeBuilder) { }
 }

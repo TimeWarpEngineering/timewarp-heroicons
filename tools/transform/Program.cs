@@ -1,3 +1,13 @@
+#region Purpose
+// Convert optimized Heroicons SVGs into Blazor components.
+#endregion
+
+#region Design
+// update-icons runs from the repository root, so look for the template beside the binary first.
+// The 16 and 20 pixel directories map to Micro and Mini. The 24 pixel icons use the default namespace.
+// Insert attribute splatting at the end of the opening SVG tag because upstream attributes vary.
+#endregion
+
 using Scriban;
 using System.Globalization;
 
@@ -8,9 +18,6 @@ Console.WriteLine($"input:{heroIconPath} output:{outputPath}");
 
 if (!Directory.Exists(heroIconPath)) throw new Exception($"{heroIconPath} does not exist");
 
-// Resolve template next to the built binary (CopyToOutputDirectory), not CWD.
-// update-icons runs this tool with working directory = repo root, so a relative
-// "template.scriban" path fails in CI schedule/sync jobs.
 string templatePath = ResolveTemplatePath();
 string templateContent = File.ReadAllText(templatePath);
 Template template = Template.Parse(templateContent);
@@ -45,7 +52,6 @@ foreach (string fullFileName in Directory.EnumerateFiles(heroIconPath, "*.*", Se
 
 static int ResolveSize(string normalizedRelativeDir)
 {
-  // heroicons optimized layout: 16/solid, 20/solid, 24/solid|outline
   if (normalizedRelativeDir.StartsWith("16/", StringComparison.Ordinal) ||
       normalizedRelativeDir.Equals("16", StringComparison.Ordinal))
   {
@@ -61,7 +67,6 @@ static int ResolveSize(string normalizedRelativeDir)
   return 24;
 }
 
-// 16 = Micro, 20 = Mini, 24 = default Solid/Outline (heroicons naming).
 static string ResolveNamespace(int size, string kind) => size switch
 {
   16 => $"TimeWarp.HeroIcons.Micro.{kind}",
@@ -91,8 +96,6 @@ static string ResolveTemplatePath()
 
 static string Transform(string fileContent, string theNamespace, Template template)
 {
-  // Inject Blazor attribute splatting on the root <svg>. Upstream markup varies
-  // (width/height vs viewBox-only, fill none vs currentColor) across heroicons versions.
   string svg = InjectAttributes(fileContent);
   return template.Render(new { svg, theNamespace });
 }
