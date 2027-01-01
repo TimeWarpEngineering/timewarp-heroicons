@@ -2,6 +2,7 @@
 // Dev CLI command for timewarp-heroicons CI/CD pipeline
 #endregion
 #region Design
+// NuGet omits build metadata from the packed file name.
 // PR/merge: clean -> build -> test
 // The Release build packs the library into artifacts/packages
 // (GeneratePackageOnBuild + PackageOutputPath in source/Directory.Build.props).
@@ -17,7 +18,7 @@
 // (kanban, documentation, ...) it prints its message and the run exits 0. Every other
 // event builds. workflow.yml has no paths filter on pull_request, so every pull request
 // reports CI. Packed files the default rule would skip (readme.md, assets/logo.png) are
-// declared in .tools/timewarp/dev-cli/dev.jsonc under pullRequestBuild.buildPaths. Task 014.
+// declared in .tools/timewarp/dev-cli/dev.jsonc under pullRequestBuild.buildPaths.
 #endregion
 
 namespace DevCli.Commands;
@@ -57,23 +58,23 @@ internal sealed class WorkflowCommand : ICommand<Unit>
 
       RepoRoot = root;
       SolutionPath = Path.Combine(RepoRoot, "timewarp-heroicons.slnx");
-      CiMode mode = DetermineMode(command.Mode);
+      CiMode ciMode = DetermineMode(command.Mode);
 
       Terminal.WriteLine("===============================================================================");
-      Terminal.WriteLine($"  CI/CD Pipeline - Mode: {mode}");
+      Terminal.WriteLine($"  CI/CD Pipeline - Mode: {ciMode}");
       Terminal.WriteLine("===============================================================================");
       Terminal.WriteLine("");
 
-      if (mode == CiMode.Release)
+      if (ciMode == CiMode.Release)
       {
         if (!VerifyReleaseTag(command.ReleaseTag)) return Unit.Value;
         await RunReleaseWorkflowAsync(command.ApiKey, ct);
       }
       else
       {
-        PullRequestBuildDecision decision = await PullRequestBuildClassifier.DecideAsync(RepoRoot, ct);
-        Terminal.WriteLine(decision.Message);
-        if (!decision.RequiresBuild) return Unit.Value;
+        PullRequestBuildDecision pullRequestBuildDecision = await PullRequestBuildClassifier.DecideAsync(RepoRoot, ct);
+        Terminal.WriteLine(pullRequestBuildDecision.Message);
+        if (!pullRequestBuildDecision.RequiresBuild) return Unit.Value;
 
         await RunPrWorkflowAsync(ct);
       }
@@ -95,7 +96,7 @@ internal sealed class WorkflowCommand : ICommand<Unit>
       }
 
       string? eventName = Environment.GetEnvironmentVariable("GITHUB_EVENT_NAME");
-      CiMode mode = eventName switch
+      CiMode ciMode = eventName switch
       {
         "pull_request" => CiMode.Pr,
         "push" => CiMode.Merge,
@@ -104,8 +105,8 @@ internal sealed class WorkflowCommand : ICommand<Unit>
         _ => CiMode.Pr
       };
 
-      Terminal.WriteLine($"Detected GITHUB_EVENT_NAME: {eventName ?? "(not set)"} -> Mode: {mode}");
-      return mode;
+      Terminal.WriteLine($"Detected GITHUB_EVENT_NAME: {eventName ?? "(not set)"} -> Mode: {ciMode}");
+      return ciMode;
     }
 
     private bool VerifyReleaseTag(string? explicitTag)
@@ -141,69 +142,69 @@ internal sealed class WorkflowCommand : ICommand<Unit>
 
     private static string NuGetIdentity(string version) => version.Split('+')[0];
 
-    private async Task RunPrWorkflowAsync(CancellationToken ct)
+    private async Task RunPrWorkflowAsync(CancellationToken cancellationToken)
     {
       Terminal.WriteLine("Pipeline: clean -> build -> test");
       Terminal.WriteLine("");
 
-      if (!await CleanAsync(ct)) return;
-      if (!await BuildAsync(ct)) return;
-      if (!await TestAsync(ct)) return;
+      if (!await CleanAsync(cancellationToken)) return;
+      if (!await BuildAsync(cancellationToken)) return;
+      if (!await TestAsync(cancellationToken)) return;
 
       Terminal.WriteLine("");
       Terminal.WriteLine("Pipeline SUCCEEDED".Green());
     }
 
-    private async Task RunReleaseWorkflowAsync(string? apiKey, CancellationToken ct)
+    private async Task RunReleaseWorkflowAsync(string? apiKey, CancellationToken cancellationToken)
     {
       Terminal.WriteLine("Pipeline: clean -> build -> pack -> push");
       Terminal.WriteLine("");
 
-      if (!await CleanAsync(ct)) return;
-      if (!await BuildAsync(ct)) return;
-      if (!await PackAsync(ct)) return;
-      if (!await PushAsync(apiKey, ct)) return;
+      if (!await CleanAsync(cancellationToken)) return;
+      if (!await BuildAsync(cancellationToken)) return;
+      if (!await PackAsync(cancellationToken)) return;
+      if (!await PushAsync(apiKey, cancellationToken)) return;
 
       Terminal.WriteLine("");
       Terminal.WriteLine("Pipeline SUCCEEDED - package published to NuGet.org".Green());
     }
 
-    private async Task<bool> CleanAsync(CancellationToken ct)
+    private async Task<bool> CleanAsync(CancellationToken cancellationToken)
     {
       Terminal.WriteLine("Step: Clean");
       int exitCode = await DotNet.Clean(SolutionPath)
         .WithVerbosity(Verbosity.Quiet)
         .WithWorkingDirectory(RepoRoot)
-        .RunAsync(ct);
+        .RunAsync(cancellationToken);
       return ReportFailure(exitCode, "Clean");
     }
 
-    private async Task<bool> BuildAsync(CancellationToken ct)
+    private async Task<bool> BuildAsync(CancellationToken cancellationToken)
     {
       Terminal.WriteLine("Step: Build");
       int exitCode = await DotNet.Build(SolutionPath)
         .WithConfiguration("Release")
         .WithWorkingDirectory(RepoRoot)
-        .RunAsync(ct);
+        .RunAsync(cancellationToken);
       return ReportFailure(exitCode, "Build");
     }
 
-    private async Task<bool> TestAsync(CancellationToken ct)
+    private async Task<bool> TestAsync(CancellationToken cancellationToken)
     {
       Terminal.WriteLine("Step: Test");
       int exitCode = await DotNet.Test()
         .WithProject(SolutionPath)
         .WithConfiguration("Release")
         .WithWorkingDirectory(RepoRoot)
-        .RunAsync(ct);
+        .RunAsync(cancellationToken);
       if (!ReportFailure(exitCode, "Test")) return false;
 
       Terminal.WriteLine("Step: Runfile tests");
-      exitCode = await RunfileTests.RunAsync(RepoRoot, Terminal, ct);
+      exitCode = await RunfileTests.RunAsync(RepoRoot, Terminal, cancellationToken);
       return ReportFailure(exitCode, "Runfile tests");
     }
 
-    private async Task<bool> PackAsync(CancellationToken ct)
+    private async Task<bool> PackAsync(CancellationToken cancellationToken)
     {
       Terminal.WriteLine("Step: Pack");
       string artifactsDir = Path.Combine(RepoRoot, "artifacts", "packages");
@@ -213,13 +214,12 @@ internal sealed class WorkflowCommand : ICommand<Unit>
         .WithConfiguration("Release")
         .WithOutput(artifactsDir)
         .WithWorkingDirectory(RepoRoot)
-        .RunAsync(ct);
+        .RunAsync(cancellationToken);
       return ReportFailure(exitCode, "Pack");
     }
 
-    private async Task<bool> PushAsync(string? apiKey, CancellationToken ct)
+    private async Task<bool> PushAsync(string? apiKey, CancellationToken cancellationToken)
     {
-      // Pack names the file by NuGet identity (+metadata is not in the file name).
       string version = NuGetIdentity(ReadPackageVersion());
       string packagePath = Path.Combine(RepoRoot, "artifacts", "packages", $"timewarp-heroicons.{version}.nupkg");
 
@@ -242,7 +242,7 @@ internal sealed class WorkflowCommand : ICommand<Unit>
         .WithSource("https://api.nuget.org/v3/index.json")
         .WithApiKey(apiKey)
         .WithSkipDuplicate()
-        .RunAsync(ct);
+        .RunAsync(cancellationToken);
       return ReportFailure(exitCode, "Push");
     }
 
@@ -258,8 +258,8 @@ internal sealed class WorkflowCommand : ICommand<Unit>
     private string ReadPackageVersion()
     {
       string propsPath = Path.Combine(RepoRoot, "source", "Directory.Build.props");
-      XDocument doc = XDocument.Load(propsPath);
-      return doc.Descendants("Version").FirstOrDefault()?.Value
+      XDocument xDocument = XDocument.Load(propsPath);
+      return xDocument.Descendants("Version").FirstOrDefault()?.Value
         ?? throw new InvalidOperationException("Could not determine package version.");
     }
   }

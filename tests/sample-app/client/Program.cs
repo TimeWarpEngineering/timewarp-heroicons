@@ -1,3 +1,7 @@
+#region Purpose
+// Start the Blazor WebAssembly sample that displays the icon components.
+#endregion
+
 namespace sample_app;
 
 using Microsoft.AspNetCore.Components.Web;
@@ -7,12 +11,12 @@ public class Program
 {
     public static async Task Main(string[] args)
     {
-        var builder = WebAssemblyHostBuilder.CreateDefault(args);
-        builder.RootComponents.Add<App>("#app");
-        builder.RootComponents.Add<HeadOutlet>("head::after");
+        var webAssemblyHostBuilder = WebAssemblyHostBuilder.CreateDefault(args);
+        webAssemblyHostBuilder.RootComponents.Add<App>("#app");
+        webAssemblyHostBuilder.RootComponents.Add<HeadOutlet>("head::after");
 
-        builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri(builder.HostEnvironment.BaseAddress) });
+        webAssemblyHostBuilder.Services.AddScoped(serviceProvider => new HttpClient { BaseAddress = new Uri(webAssemblyHostBuilder.HostEnvironment.BaseAddress) });
 
-        await builder.Build().RunAsync();
+        await webAssemblyHostBuilder.Build().RunAsync();
     }
 }

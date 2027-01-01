@@ -16,11 +16,6 @@ namespace DevCli;
 
 internal static class HeroiconsVersion
 {
-  /// <summary>
-  /// Returns the upstream heroicons version (first three numeric parts) that a package version tracks.
-  /// </summary>
-  /// <param name="version">The package version, e.g. <c>2.2.0.1-beta.1</c>.</param>
-  /// <returns>The three-part upstream version, e.g. <c>2.2.0</c>.</returns>
   public static string ExtractUpstream(string version)
   {
     ArgumentNullException.ThrowIfNull(version);

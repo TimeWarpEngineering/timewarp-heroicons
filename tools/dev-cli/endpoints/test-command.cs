@@ -3,7 +3,6 @@
 #endregion
 #region Design
 // Executes dotnet test for the solution, then the Jaribu runfiles in tests/dev-cli
-// Handler stores Command and Ct as fields so private methods are zero-parameter
 // Streams test output via Amuru RunAsync by default; --quiet uses CaptureAsync
 #endregion
 
@@ -18,8 +17,8 @@ internal sealed class TestCommand : ICommand<Unit>
   internal sealed class Handler : IRequestHandler<TestCommand, Unit>
   {
     private readonly ITerminal Terminal;
-    private TestCommand Command = null!;
-    private CancellationToken Ct;
+    private TestCommand TestCommand = null!;
+    private CancellationToken CancellationToken;
     private string RepoRoot = null!;
 
     public Handler(ITerminal terminal)
@@ -29,8 +28,8 @@ internal sealed class TestCommand : ICommand<Unit>
 
     public async ValueTask<Unit> Handle(TestCommand command, CancellationToken ct)
     {
-      Command = command;
-      Ct = ct;
+      TestCommand = command;
+      CancellationToken = ct;
 
       if (!FindRepoRoot()) return Unit.Value;
       if (!await TestAsync()) return Unit.Value;
@@ -55,19 +54,19 @@ internal sealed class TestCommand : ICommand<Unit>
 
     private async Task<bool> TestAsync()
     {
-      CommandResult command = DotNet.Test()
+      CommandResult commandResult = DotNet.Test()
         .WithProject(Path.Combine(RepoRoot, "timewarp-heroicons.slnx"))
         .WithConfiguration("Release")
         .WithWorkingDirectory(RepoRoot)
         .WithNoValidation()
         .Build();
 
-      if (Command.Quiet)
+      if (TestCommand.Quiet)
       {
-        CommandOutput result = await command.CaptureAsync(Ct);
-        if (!result.Success)
+        CommandOutput commandOutput = await commandResult.CaptureAsync(CancellationToken);
+        if (!commandOutput.Success)
         {
-          Terminal.WriteErrorLine(result.Combined);
+          Terminal.WriteErrorLine(commandOutput.Combined);
           Terminal.WriteErrorLine("Tests failed!".Red());
           Environment.ExitCode = 1;
           return false;
@@ -76,7 +75,7 @@ internal sealed class TestCommand : ICommand<Unit>
         return await RunfileTestsAsync();
       }
 
-      int exitCode = await command.RunAsync(Ct);
+      int exitCode = await commandResult.RunAsync(CancellationToken);
       if (exitCode != 0)
       {
         Terminal.WriteErrorLine("Tests failed!".Red());
@@ -89,7 +88,7 @@ internal sealed class TestCommand : ICommand<Unit>
 
     private async Task<bool> RunfileTestsAsync()
     {
-      int exitCode = await RunfileTests.RunAsync(RepoRoot, Terminal, Ct);
+      int exitCode = await RunfileTests.RunAsync(RepoRoot, Terminal, CancellationToken);
       if (exitCode != 0)
       {
         Terminal.WriteErrorLine("Runfile tests failed!".Red());

@@ -2,6 +2,7 @@
 // Syncs Blazor icon components from upstream tailwindlabs/heroicons releases
 #endregion
 #region Design
+// Warn on every scheduled PR run so a missing token surfaces before a release needs it.
 // Version policy (this package is NOT a normal independent TimeWarp line):
 //   - When we sync to heroicons X.Y.Z, NuGet identity MUST be X.Y.Z (match source).
 //   - TW-only fix without a new heroicons release: a fourth part R on that base,
@@ -70,7 +71,6 @@ internal sealed partial class UpdateIconsCommand : ICommand<Unit>
         return Unit.Value;
       }
 
-      // Every scheduled --pr run warns, so the missing PAT shows up before an upstream release needs it.
       if (command.Pr) WarnWhenSyncTokenMissing();
 
       string propsPath = Path.Combine(repoRoot, "source", "Directory.Build.props");
@@ -105,7 +105,7 @@ internal sealed partial class UpdateIconsCommand : ICommand<Unit>
       if (command.Pr)
       {
         string? openPr = await FindOpenPullRequestAsync(repoRoot, branch, ct);
-        if (openPr is null) return Unit.Value; // lookup failed; error already reported
+        if (openPr is null) return Unit.Value;
         if (openPr.Length > 0)
         {
           Terminal.WriteLine($"Sync PR for heroicons {latestUpstream} is already open: {openPr}".Yellow());
@@ -159,8 +159,8 @@ internal sealed partial class UpdateIconsCommand : ICommand<Unit>
 
     private static string ReadVersion(string propsPath)
     {
-      XDocument doc = XDocument.Load(propsPath);
-      string? version = doc.Descendants("Version").FirstOrDefault()?.Value;
+      XDocument xDocument = XDocument.Load(propsPath);
+      string? version = xDocument.Descendants("Version").FirstOrDefault()?.Value;
       if (string.IsNullOrWhiteSpace(version))
       {
         throw new InvalidOperationException($"Could not read <Version> from {propsPath}");
@@ -169,25 +169,20 @@ internal sealed partial class UpdateIconsCommand : ICommand<Unit>
       return version;
     }
 
-    // Upstream pin from Version: first three parts (2.2.0.1-beta.1 → 2.2.0).
     private static string ExtractUpstreamVersion(string version) => HeroiconsVersion.ExtractUpstream(version);
 
-    // NuGet identity is the version without +metadata (that is what nuget.org stores).
     private static string NuGetIdentity(string version) => version.Split('+')[0];
 
-    // Numeric X.Y.Z compare; falls back to ordinal when either side is not numeric.
     private static int CompareVersions(string left, string right)
     {
-      if (Version.TryParse(left, out Version? l) && Version.TryParse(right, out Version? r))
+      if (Version.TryParse(left, out Version? leftVersion) && Version.TryParse(right, out Version? rightVersion))
       {
-        return l.CompareTo(r);
+        return leftVersion.CompareTo(rightVersion);
       }
 
       return string.CompareOrdinal(left, right);
     }
 
-    // On icon sync, NuGet version = heroicons X.Y.Z with no fourth part (the revision
-    // starts again). TW-only revisions are not produced here — hand-edit to X.Y.Z.R.
     private static string BumpPackageVersion(string currentVersion, string upstreamVersion)
     {
       _ = currentVersion;

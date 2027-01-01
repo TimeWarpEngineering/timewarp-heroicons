@@ -1,19 +1,4 @@
 #!/usr/bin/env -S dotnet --
-// ═══════════════════════════════════════════════════════════════════════════════
-// DEV CLI - timewarp-heroicons DEVELOPMENT TOOL
-// ═══════════════════════════════════════════════════════════════════════════════
-//
-// Usage:
-//   As runfile:  dotnet run tools/dev-cli/dev.cs -- <command>
-//   As AOT:      ./bin/dev <command>
-//
-// Run `./bin/dev --help` for available commands.
-//
-// To bootstrap:
-//   dotnet run tools/dev-cli/dev.cs -- self-install
-//   direnv allow
-//   dev --help
-// ═══════════════════════════════════════════════════════════════════════════════
 
 #region Purpose
 // Entry point for the dev CLI
@@ -22,18 +7,18 @@
 // Thin wrapper around TimeWarp.Nuru to execute development commands
 #endregion
 
-NuruApp app = NuruApp.CreateBuilder()
+NuruApp nuruApp = NuruApp.CreateBuilder()
   .WithName("dev")
   .WithDescription("Development CLI for timewarp-heroicons")
-  .UseTelemetry(options => options.ServiceName = "timewarp-heroicons-dev")
-  .ConfigureServices(services =>
+  .UseTelemetry(nuruTelemetryOptions => nuruTelemetryOptions.ServiceName = "timewarp-heroicons-dev")
+  .ConfigureServices(serviceCollection =>
   {
-    services.AddSingleton<IRepoCleanService, RepoCleanService>();
-    services.AddSingleton<NuGetVersionService>();
-    services.AddSingleton<IRepoConfigService, RepoConfigService>();
-    services.AddSingleton<IPackableProjectService, PackableProjectService>();
+    serviceCollection.AddSingleton<IRepoCleanService, RepoCleanService>();
+    serviceCollection.AddSingleton<NuGetVersionService>();
+    serviceCollection.AddSingleton<IRepoConfigService, RepoConfigService>();
+    serviceCollection.AddSingleton<IPackableProjectService, PackableProjectService>();
   })
   .DiscoverEndpoints()
   .Build();
 
-return await app.RunAsync(args);
+return await nuruApp.RunAsync(args);

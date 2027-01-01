@@ -12,7 +12,7 @@ namespace DevCli;
 
 internal static class RunfileTests
 {
-  public static async Task<int> RunAsync(string repoRoot, ITerminal terminal, CancellationToken ct)
+  public static async Task<int> RunAsync(string repoRoot, ITerminal terminal, CancellationToken cancellationToken)
   {
     ArgumentNullException.ThrowIfNull(repoRoot);
     ArgumentNullException.ThrowIfNull(terminal);
@@ -27,7 +27,7 @@ internal static class RunfileTests
         .WithTarget(RunTarget.File(file))
         .WithWorkingDirectory(repoRoot)
         .WithNoValidation()
-        .RunAsync(ct);
+        .RunAsync(cancellationToken);
       if (exitCode != 0) return exitCode;
     }
 

@@ -56,36 +56,36 @@ internal sealed class WorkflowKeepaliveCommand : ICommand<Unit>
 
       string url = $"{ApiBase}/repos/{repo}/actions/workflows/{Uri.EscapeDataString(workflow)}/enable";
 
-      using HttpClient client = new() { Timeout = TimeSpan.FromSeconds(60) };
-      client.DefaultRequestHeaders.UserAgent.ParseAdd("timewarp-heroicons-dev-cli");
-      using HttpRequestMessage request = new(HttpMethod.Put, url);
-      request.Headers.Accept.ParseAdd("application/vnd.github+json");
-      request.Headers.Add("X-GitHub-Api-Version", "2022-11-28");
-      request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
+      using HttpClient httpClient = new() { Timeout = TimeSpan.FromSeconds(60) };
+      httpClient.DefaultRequestHeaders.UserAgent.ParseAdd("timewarp-heroicons-dev-cli");
+      using HttpRequestMessage httpRequestMessage = new(HttpMethod.Put, url);
+      httpRequestMessage.Headers.Accept.ParseAdd("application/vnd.github+json");
+      httpRequestMessage.Headers.Add("X-GitHub-Api-Version", "2022-11-28");
+      httpRequestMessage.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
 
       try
       {
-        using HttpResponseMessage response = await client.SendAsync(request, ct);
-        if (response.IsSuccessStatusCode)
+        using HttpResponseMessage httpResponseMessage = await httpClient.SendAsync(httpRequestMessage, ct);
+        if (httpResponseMessage.IsSuccessStatusCode)
         {
-          Terminal.WriteLine($"Workflow {workflow} in {repo} is enabled; its inactivity timer is reset ({(int)response.StatusCode}).".Green());
+          Terminal.WriteLine($"Workflow {workflow} in {repo} is enabled; its inactivity timer is reset ({(int)httpResponseMessage.StatusCode}).".Green());
           return Unit.Value;
         }
 
-        string body = (await response.Content.ReadAsStringAsync(ct)).Trim();
+        string body = (await httpResponseMessage.Content.ReadAsStringAsync(ct)).Trim();
         string detail = body.Length > 300 ? body[..300] + "..." : body;
-        string hint = (int)response.StatusCode switch
+        string hint = (int)httpResponseMessage.StatusCode switch
         {
           401 => " The token is invalid or expired.",
           403 => " The token needs actions: write on this repository (job permissions: actions: write).",
           404 => $" Check that .github/workflows/{workflow} exists on the default branch of {repo} and the token can see the repository.",
           _ => ""
         };
-        return Fail($"PUT {url} returned {(int)response.StatusCode} {response.ReasonPhrase}.{hint} Response: {detail}");
+        return Fail($"PUT {url} returned {(int)httpResponseMessage.StatusCode} {httpResponseMessage.ReasonPhrase}.{hint} Response: {detail}");
       }
-      catch (HttpRequestException ex)
+      catch (HttpRequestException httpRequestException)
       {
-        return Fail($"could not reach the GitHub API: {ex.Message}");
+        return Fail($"could not reach the GitHub API: {httpRequestException.Message}");
       }
       catch (TaskCanceledException) when (!ct.IsCancellationRequested)
       {

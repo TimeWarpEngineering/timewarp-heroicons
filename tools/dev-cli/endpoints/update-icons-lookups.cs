@@ -2,6 +2,7 @@
 // update-icons network lookups: upstream heroicons release, nuget.org versions, open sync PR
 #endregion
 #region Design
+// An empty PR URL means no match. A null result means the lookup failed.
 // GitHub lookup sends GITHUB_TOKEN / GH_TOKEN as a bearer token when set (anonymous calls
 // hit the shared 60/h rate limit on hosted runners). Every failure is a clean error line plus
 // a non-zero exit code; callers get null and stop.
@@ -15,9 +16,9 @@ internal sealed partial class UpdateIconsCommand
   {
     private static HttpClient CreateHttpClient()
     {
-      HttpClient client = new() { Timeout = TimeSpan.FromSeconds(60) };
-      client.DefaultRequestHeaders.UserAgent.ParseAdd("timewarp-heroicons-dev-cli");
-      return client;
+      HttpClient httpClient = new() { Timeout = TimeSpan.FromSeconds(60) };
+      httpClient.DefaultRequestHeaders.UserAgent.ParseAdd("timewarp-heroicons-dev-cli");
+      return httpClient;
     }
 
     private static string? GitHubToken()
@@ -31,25 +32,25 @@ internal sealed partial class UpdateIconsCommand
       return string.IsNullOrWhiteSpace(token) ? null : token;
     }
 
-    private async Task<string?> FetchLatestHeroiconsVersionAsync(CancellationToken ct)
+    private async Task<string?> FetchLatestHeroiconsVersionAsync(CancellationToken cancellationToken)
     {
       string? token = GitHubToken();
-      using HttpClient client = CreateHttpClient();
-      using HttpRequestMessage request = new(HttpMethod.Get, LatestReleaseUrl);
-      request.Headers.Accept.ParseAdd("application/vnd.github+json");
+      using HttpClient httpClient = CreateHttpClient();
+      using HttpRequestMessage httpRequestMessage = new(HttpMethod.Get, LatestReleaseUrl);
+      httpRequestMessage.Headers.Accept.ParseAdd("application/vnd.github+json");
       if (token is not null)
       {
-        request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
+        httpRequestMessage.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
       }
 
       try
       {
-        using HttpResponseMessage response = await client.SendAsync(request, ct);
-        if (!response.IsSuccessStatusCode)
+        using HttpResponseMessage httpResponseMessage = await httpClient.SendAsync(httpRequestMessage, cancellationToken);
+        if (!httpResponseMessage.IsSuccessStatusCode)
         {
-          string detail = $"{(int)response.StatusCode} {response.ReasonPhrase}";
-          if (response.StatusCode is HttpStatusCode.Forbidden or HttpStatusCode.TooManyRequests
-            && response.Headers.TryGetValues("x-ratelimit-remaining", out IEnumerable<string>? remaining)
+          string detail = $"{(int)httpResponseMessage.StatusCode} {httpResponseMessage.ReasonPhrase}";
+          if (httpResponseMessage.StatusCode is HttpStatusCode.Forbidden or HttpStatusCode.TooManyRequests
+            && httpResponseMessage.Headers.TryGetValues("x-ratelimit-remaining", out IEnumerable<string>? remaining)
             && remaining.FirstOrDefault() == "0")
           {
             detail += " (GitHub API rate limit exceeded)";
@@ -61,9 +62,9 @@ internal sealed partial class UpdateIconsCommand
           return FailLookup($"GitHub API returned {detail} for {LatestReleaseUrl}.{hint}");
         }
 
-        await using Stream stream = await response.Content.ReadAsStreamAsync(ct);
-        using JsonDocument document = await JsonDocument.ParseAsync(stream, cancellationToken: ct);
-        if (!document.RootElement.TryGetProperty("tag_name", out JsonElement tagElement)
+        await using Stream stream = await httpResponseMessage.Content.ReadAsStreamAsync(cancellationToken);
+        using JsonDocument jsonDocument = await JsonDocument.ParseAsync(stream, cancellationToken: cancellationToken);
+        if (!jsonDocument.RootElement.TryGetProperty("tag_name", out JsonElement tagElement)
           || tagElement.GetString() is not { Length: > 0 } tag)
         {
           return FailLookup("heroicons latest release response has no tag_name.");
@@ -71,17 +72,17 @@ internal sealed partial class UpdateIconsCommand
 
         return tag.StartsWith('v') ? tag[1..] : tag;
       }
-      catch (HttpRequestException ex)
+      catch (HttpRequestException httpRequestException)
       {
-        return FailLookup($"could not reach the GitHub API: {ex.Message}");
+        return FailLookup($"could not reach the GitHub API: {httpRequestException.Message}");
       }
-      catch (TaskCanceledException) when (!ct.IsCancellationRequested)
+      catch (TaskCanceledException) when (!cancellationToken.IsCancellationRequested)
       {
         return FailLookup("timed out calling the GitHub API.");
       }
-      catch (JsonException ex)
+      catch (JsonException jsonException)
       {
-        return FailLookup($"GitHub API returned invalid JSON: {ex.Message}");
+        return FailLookup($"GitHub API returned invalid JSON: {jsonException.Message}");
       }
     }
 
@@ -92,13 +93,11 @@ internal sealed partial class UpdateIconsCommand
       return null;
     }
 
-    // Props already match (or lead) upstream. Only "up to date" when the pin equals upstream and
-    // nuget.org has the identity; a pin ahead of upstream is reported as published, never up to date.
-    private async Task ReportPublishStateAsync(string currentVersion, bool aheadOfUpstream, CancellationToken ct)
+    private async Task ReportPublishStateAsync(string currentVersion, bool aheadOfUpstream, CancellationToken cancellationToken)
     {
       string identity = NuGetIdentity(currentVersion);
-      bool? published = await IsPublishedOnNuGetAsync(identity, ct);
-      if (published is null) return; // error already reported
+      bool? published = await IsPublishedOnNuGetAsync(identity, cancellationToken);
+      if (published is null) return;
 
       if (published.Value)
       {
@@ -115,21 +114,21 @@ internal sealed partial class UpdateIconsCommand
       Environment.ExitCode = 1;
     }
 
-    private async Task<bool?> IsPublishedOnNuGetAsync(string identity, CancellationToken ct)
+    private async Task<bool?> IsPublishedOnNuGetAsync(string identity, CancellationToken cancellationToken)
     {
-      using HttpClient client = CreateHttpClient();
+      using HttpClient httpClient = CreateHttpClient();
       try
       {
-        using HttpResponseMessage response = await client.GetAsync(NuGetVersionsUrl, ct);
-        if (response.StatusCode == HttpStatusCode.NotFound) return false;
-        if (!response.IsSuccessStatusCode)
+        using HttpResponseMessage httpResponseMessage = await httpClient.GetAsync(NuGetVersionsUrl, cancellationToken);
+        if (httpResponseMessage.StatusCode == HttpStatusCode.NotFound) return false;
+        if (!httpResponseMessage.IsSuccessStatusCode)
         {
-          return FailNuGet($"{(int)response.StatusCode} {response.ReasonPhrase}");
+          return FailNuGet($"{(int)httpResponseMessage.StatusCode} {httpResponseMessage.ReasonPhrase}");
         }
 
-        await using Stream stream = await response.Content.ReadAsStreamAsync(ct);
-        using JsonDocument document = await JsonDocument.ParseAsync(stream, cancellationToken: ct);
-        if (!document.RootElement.TryGetProperty("versions", out JsonElement versions)
+        await using Stream stream = await httpResponseMessage.Content.ReadAsStreamAsync(cancellationToken);
+        using JsonDocument jsonDocument = await JsonDocument.ParseAsync(stream, cancellationToken: cancellationToken);
+        if (!jsonDocument.RootElement.TryGetProperty("versions", out JsonElement versions)
           || versions.ValueKind != JsonValueKind.Array)
         {
           return FailNuGet("response has no versions array");
@@ -139,17 +138,17 @@ internal sealed partial class UpdateIconsCommand
           .Select(v => v.GetString())
           .Any(v => string.Equals(v, identity, StringComparison.OrdinalIgnoreCase));
       }
-      catch (HttpRequestException ex)
+      catch (HttpRequestException httpRequestException)
       {
-        return FailNuGet(ex.Message);
+        return FailNuGet(httpRequestException.Message);
       }
-      catch (TaskCanceledException) when (!ct.IsCancellationRequested)
+      catch (TaskCanceledException) when (!cancellationToken.IsCancellationRequested)
       {
         return FailNuGet("timed out");
       }
-      catch (JsonException ex)
+      catch (JsonException jsonException)
       {
-        return FailNuGet($"invalid JSON: {ex.Message}");
+        return FailNuGet($"invalid JSON: {jsonException.Message}");
       }
     }
 
@@ -160,23 +159,22 @@ internal sealed partial class UpdateIconsCommand
       return null;
     }
 
-    // Returns the open PR URL, "" when none is open, or null when gh failed.
-    private async Task<string?> FindOpenPullRequestAsync(string repoRoot, string branch, CancellationToken ct)
+    private async Task<string?> FindOpenPullRequestAsync(string repoRoot, string branch, CancellationToken cancellationToken)
     {
-      CommandOutput output = await Shell.Builder("gh")
+      CommandOutput commandOutput = await Shell.Builder("gh")
         .WithArguments("pr", "list", "--head", branch, "--state", "open", "--json", "url", "--jq", ".[0].url // \"\"")
         .WithWorkingDirectory(repoRoot)
         .WithNoValidation()
-        .CaptureAsync(ct);
+        .CaptureAsync(cancellationToken);
 
-      if (!output.Success)
+      if (!commandOutput.Success)
       {
-        Terminal.WriteErrorLine($"Error: gh pr list failed (is gh installed and GH_TOKEN set?): {output.Combined.Trim()}".Red());
+        Terminal.WriteErrorLine($"Error: gh pr list failed (is gh installed and GH_TOKEN set?): {commandOutput.Combined.Trim()}".Red());
         Environment.ExitCode = 1;
         return null;
       }
 
-      return output.Stdout.Trim();
+      return commandOutput.Stdout.Trim();
     }
   }
 }

@@ -2,6 +2,7 @@
 // update-icons --pr: commit the sync on its own branch, push it, open (and optionally auto-merge) a PR
 #endregion
 #region Design
+// Keep ::warning:: at the start of the line without color codes so Actions recognizes it.
 // Never pushes to the base branch. The sync branch is bot-owned, so a leftover branch from a
 // closed PR is force-replaced. Bot git identity is set only inside GitHub Actions.
 // A `gh pr create` permission failure (403 / "not permitted to create or approve pull requests")
@@ -23,20 +24,20 @@ internal sealed partial class UpdateIconsCommand
       string baseBranch,
       string upstreamVersion,
       string newVersion,
-      CancellationToken ct)
+      CancellationToken cancellationToken)
     {
       Terminal.WriteLine($"\nCommitting on {branch} and opening a PR into {baseBranch}...");
 
-      await ConfigureGitBotIdentityAsync(repoRoot, ct);
+      await ConfigureGitBotIdentityAsync(repoRoot, cancellationToken);
 
-      if (!await RunGitAsync(repoRoot, ct, "add", "source/", "releases.md")) return null;
+      if (!await RunGitAsync(repoRoot, cancellationToken, "add", "source/", "releases.md")) return null;
 
-      CommandOutput status = await Shell.Builder("git")
+      CommandOutput statusCommandOutput = await Shell.Builder("git")
         .WithArguments("status", "--porcelain")
         .WithWorkingDirectory(repoRoot)
         .WithNoValidation()
-        .CaptureAsync(ct);
-      if (string.IsNullOrWhiteSpace(status.Stdout))
+        .CaptureAsync(cancellationToken);
+      if (string.IsNullOrWhiteSpace(statusCommandOutput.Stdout))
       {
         Terminal.WriteErrorLine("Error: upstream is newer but regeneration produced no changes; not opening a PR.".Red());
         Environment.ExitCode = 1;
@@ -44,10 +45,9 @@ internal sealed partial class UpdateIconsCommand
       }
 
       string title = $"chore: update heroicons to {upstreamVersion}";
-      if (!await RunGitAsync(repoRoot, ct, "commit", "-m", title)) return null;
+      if (!await RunGitAsync(repoRoot, cancellationToken, "commit", "-m", title)) return null;
 
-      // The sync branch is bot-owned; a leftover branch from a closed PR is replaced.
-      if (!await RunGitAsync(repoRoot, ct, "push", "--force", "origin", $"HEAD:refs/heads/{branch}")) return null;
+      if (!await RunGitAsync(repoRoot, cancellationToken, "push", "--force", "origin", $"HEAD:refs/heads/{branch}")) return null;
 
       string body =
         $"Automated sync to [heroicons v{upstreamVersion}](https://github.com/tailwindlabs/heroicons/releases/tag/v{upstreamVersion}).\n\n" +
@@ -58,17 +58,17 @@ internal sealed partial class UpdateIconsCommand
         $"After merge, publish by creating a GitHub release with tag `v{NuGetIdentity(newVersion)}` on `{baseBranch}` " +
         "(the `release` event runs `dev workflow`, which packs and pushes to nuget.org).";
 
-      CommandOutput created = await Gh.Pr().Create()
+      CommandOutput createCommandOutput = await Gh.Pr().Create()
         .WithBase(baseBranch)
         .WithHead(branch)
         .WithTitle(title)
         .WithBody(body)
         .WithWorkingDirectory(repoRoot)
         .WithNoValidation()
-        .CaptureAsync(ct);
-      if (!created.Success)
+        .CaptureAsync(cancellationToken);
+      if (!createCommandOutput.Success)
       {
-        string output = created.Combined.Trim();
+        string output = createCommandOutput.Combined.Trim();
         Terminal.WriteErrorLine($"Error: gh pr create failed: {output}".Red());
         if (IsPullRequestPermissionError(output))
         {
@@ -84,7 +84,7 @@ internal sealed partial class UpdateIconsCommand
         return null;
       }
 
-      return created.Stdout.Trim();
+      return createCommandOutput.Stdout.Trim();
     }
 
     private const string SyncTokenSetupHint =
@@ -92,51 +92,48 @@ internal sealed partial class UpdateIconsCommand
       "Contents: read and write and Pull requests: read and write (gh secret set HEROICONS_SYNC_TOKEN). " +
       "PRs it opens also trigger the normal CI run.";
 
-    // gh reports a 403 as "HTTP 403" or GraphQL "not permitted to create or approve pull requests".
     private static bool IsPullRequestPermissionError(string output) =>
       output.Contains("not permitted to create or approve pull requests", StringComparison.OrdinalIgnoreCase)
       || output.Contains("Resource not accessible by integration", StringComparison.OrdinalIgnoreCase)
       || output.Contains("HTTP 403", StringComparison.OrdinalIgnoreCase)
       || output.Contains("403 Forbidden", StringComparison.OrdinalIgnoreCase);
 
-    // Under Actions without the PAT the PR (if allowed at all) is opened by GITHUB_TOKEN and starts no CI.
     private void WarnWhenSyncTokenMissing()
     {
       if (!string.Equals(Environment.GetEnvironmentVariable("GITHUB_ACTIONS"), "true", StringComparison.OrdinalIgnoreCase)) return;
       if (string.Equals(Environment.GetEnvironmentVariable("HEROICONS_SYNC_TOKEN_SET"), "true", StringComparison.OrdinalIgnoreCase)) return;
 
-      // Plain text: the ::warning:: workflow command must start the line, so no color codes.
       Terminal.WriteLine(
         "::warning title=HEROICONS_SYNC_TOKEN not set::No HEROICONS_SYNC_TOKEN secret, so the sync PR uses GITHUB_TOKEN. " +
         "That needs \"Allow GitHub Actions to create and approve pull requests\" enabled, and a PR opened with GITHUB_TOKEN triggers no CI run. " +
         "Add a fine-grained PAT for this repository (Contents + Pull requests: read and write) as the HEROICONS_SYNC_TOKEN secret.");
     }
 
-    private async Task TryEnableAutoMergeAsync(string repoRoot, string branch, CancellationToken ct)
+    private async Task TryEnableAutoMergeAsync(string repoRoot, string branch, CancellationToken cancellationToken)
     {
-      CommandOutput merged = await Gh.Pr().Merge(branch)
+      CommandOutput mergeCommandOutput = await Gh.Pr().Merge(branch)
         .WithAuto()
         .WithMergeCommit()
         .WithWorkingDirectory(repoRoot)
         .WithNoValidation()
-        .CaptureAsync(ct);
+        .CaptureAsync(cancellationToken);
 
-      if (merged.Success)
+      if (mergeCommandOutput.Success)
       {
         Terminal.WriteLine("Auto-merge enabled on the sync PR.");
         return;
       }
 
-      Terminal.WriteLine($"Warning: could not enable auto-merge (PR stays open for review): {merged.Combined.Trim()}".Yellow());
+      Terminal.WriteLine($"Warning: could not enable auto-merge (PR stays open for review): {mergeCommandOutput.Combined.Trim()}".Yellow());
     }
 
-    private async Task<bool> RunGitAsync(string repoRoot, CancellationToken ct, params string[] arguments)
+    private async Task<bool> RunGitAsync(string repoRoot, CancellationToken cancellationToken, params string[] arguments)
     {
       int exitCode = await Shell.Builder("git")
         .WithArguments(arguments)
         .WithWorkingDirectory(repoRoot)
         .WithNoValidation()
-        .RunAsync(ct);
+        .RunAsync(cancellationToken);
       if (exitCode == 0) return true;
 
       Terminal.WriteErrorLine($"Error: git {string.Join(' ', arguments)} failed (exit {exitCode}).".Red());
@@ -144,15 +141,14 @@ internal sealed partial class UpdateIconsCommand
       return false;
     }
 
-    // Only in GitHub Actions; a local --pr run keeps the developer's own git identity.
-    private static async Task ConfigureGitBotIdentityAsync(string repoRoot, CancellationToken ct)
+    private static async Task ConfigureGitBotIdentityAsync(string repoRoot, CancellationToken cancellationToken)
     {
       if (!string.Equals(Environment.GetEnvironmentVariable("GITHUB_ACTIONS"), "true", StringComparison.OrdinalIgnoreCase)) return;
 
       await Shell.Builder("git").WithArguments("config", "user.name", "github-actions[bot]")
-        .WithWorkingDirectory(repoRoot).WithNoValidation().RunAsync(ct);
+        .WithWorkingDirectory(repoRoot).WithNoValidation().RunAsync(cancellationToken);
       await Shell.Builder("git").WithArguments("config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
-        .WithWorkingDirectory(repoRoot).WithNoValidation().RunAsync(ct);
+        .WithWorkingDirectory(repoRoot).WithNoValidation().RunAsync(cancellationToken);
     }
   }
 }
