@@ -19,11 +19,14 @@ The title names TimeWarp.SourceGenerators 1.0.0-beta.21. The repository already 
 
 ## Results
 
-Restored the default severities for TWA0023, TWA0053 and TWA0054 and removed their suppression baseline entries. Renamed builder and service provider identifiers and moved transformer comments into context regions. The shipped project already has XML documentation generation off, so CS1591 needs no suppression. No public member names changed. The protected HeroIconBase.BuildRenderTree parameter changed from `builder` to `renderTreeBuilder`. Derived callers using named arguments must update that argument.
+Restored the default severities for TWA0023, TWA0053 and TWA0054 and removed their suppression baseline entries. Renamed builder and service provider identifiers and moved transformer comments into context regions. Fixed 62 naming and 43 comment warnings in the standalone dev CLI. The build now compiles that runfile after the solution so its diagnostics are visible. The shipped project already has XML documentation generation off, so CS1591 needs no suppression. No public member names changed. The protected HeroIconBase.BuildRenderTree parameter changed from `builder` to `renderTreeBuilder`. Derived callers using named arguments must update that argument.
 
 ### How to validate
 
-- Smoke with `./bin/dev build`. Expect zero TWA0023, TWA0053, TWA0054 and CS1591 diagnostics. Passed after fixing four naming and seven comment warnings. The build reported 0 errors and 12 unrelated TW0007, RS0030, IL2110 and IL2111 warnings.
+- `dotnet run --file tools/dev-cli/dev.cs -- self-install` passed and refreshed the CLI.
+- Smoke with `./bin/dev build`. Expect both timewarp-heroicons.slnx and tools/dev-cli/dev.cs to build. Both passed with zero TWA0023, TWA0053 and TWA0054 diagnostics.
+- `dotnet build tools/dev-cli/dev.cs --no-incremental` passed. TWA0023, TWA0053 and TWA0054 counts fell from 62, 43 and 0 to 0, 0 and 0.
+- `dotnet run --file tests/dev-cli/heroicons-version.extract-upstream.cs` passed all six tests with zero TWA0023, TWA0053 and TWA0054 diagnostics.
 - `tests/sample-app/client/Program.cs` is the sample entry point and has no `#if !JARIBU_MULTI` guard. It compiled with the solution. CI runs the suite. No standalone runfile covers HeroIconBase or the transformer.
 - Smoke with `dotnet tools/transform/bin/Release/net11.0/transform.dll <input> <output>` on a minimal SVG at `16/solid/check.svg`. Expect CheckIcon.razor in TimeWarp.HeroIcons.Micro.Solid with @attributes=Attributes on the SVG. Passed.
 - `ganda repo audit --fix` passed with 47 checks passed, 0 failed and 6 warnings.
@@ -31,3 +34,4 @@ Restored the default severities for TWA0023, TWA0053 and TWA0054 and removed the
 ## Review
 
 - Round 1: Blocked — open M1
+- Fix pass 2 addressed M1 in the CLI and build command. No suppressions or baseline entries added.

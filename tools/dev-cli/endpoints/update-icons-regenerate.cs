@@ -2,6 +2,8 @@
 // update-icons regeneration: clone upstream, transform SVGs to Razor, bump version, build + test
 #endregion
 #region Design
+// Remove old size trees to avoid stale icons after upstream deletions or layout changes.
+// The sync must test its own changes because PRs opened with GITHUB_TOKEN do not trigger CI.
 // Regenerates in the current working tree. Version and releases.md edits are idempotent so a
 // re-run after a failed PR push does not stack duplicate release sections.
 #endregion
@@ -12,13 +14,13 @@ internal sealed partial class UpdateIconsCommand
 {
   internal sealed partial class Handler
   {
-    private async Task<bool> CloneHeroiconsAsync(string version, string cloneDir, CancellationToken ct)
+    private async Task<bool> CloneHeroiconsAsync(string version, string cloneDir, CancellationToken cancellationToken)
     {
       Terminal.WriteLine($"\nCloning heroicons v{version}...");
       int exitCode = await Shell.Builder("git")
         .WithArguments("clone", "--depth", "1", "--branch", $"v{version}", HeroiconsRepo, cloneDir)
         .WithNoValidation()
-        .RunAsync(ct);
+        .RunAsync(cancellationToken);
 
       if (exitCode != 0)
       {
@@ -30,7 +32,7 @@ internal sealed partial class UpdateIconsCommand
       return true;
     }
 
-    private async Task<bool> TransformIconsAsync(string repoRoot, string cloneDir, CancellationToken ct)
+    private async Task<bool> TransformIconsAsync(string repoRoot, string cloneDir, CancellationToken cancellationToken)
     {
       string inputPath = Path.Combine(cloneDir, "optimized");
       string outputPath = Path.Combine(repoRoot, "source", "timewarp-heroicons");
@@ -43,8 +45,6 @@ internal sealed partial class UpdateIconsCommand
         return false;
       }
 
-      // Drop prior generated size trees so removed upstream icons disappear and
-      // namespace/layout changes (e.g. new 16px Micro) do not leave stale duplicates.
       foreach (string sizeDir in new[] { "16", "20", "24" })
       {
         string path = Path.Combine(outputPath, sizeDir);
@@ -60,7 +60,7 @@ internal sealed partial class UpdateIconsCommand
         .WithArguments(inputPath, outputPath)
         .WithWorkingDirectory(repoRoot)
         .WithNoValidation()
-        .RunAsync(ct);
+        .RunAsync(cancellationToken);
 
       if (exitCode != 0)
       {
@@ -74,11 +74,11 @@ internal sealed partial class UpdateIconsCommand
 
     private static void UpdateVersion(string propsPath, string newVersion)
     {
-      XDocument doc = XDocument.Load(propsPath);
-      XElement? versionElement = doc.Descendants("Version").FirstOrDefault()
+      XDocument xDocument = XDocument.Load(propsPath);
+      XElement? versionXElement = xDocument.Descendants("Version").FirstOrDefault()
         ?? throw new InvalidOperationException($"Could not find <Version> in {propsPath}");
-      versionElement.Value = newVersion;
-      doc.Save(propsPath);
+      versionXElement.Value = newVersion;
+      xDocument.Save(propsPath);
     }
 
     private static void UpdateReleases(string repoRoot, string newVersion, string upstreamVersion)
@@ -94,7 +94,6 @@ internal sealed partial class UpdateIconsCommand
 
       string existing = File.ReadAllText(releasesPath).Replace("\r\n", "\n", StringComparison.Ordinal);
 
-      // Re-running a sync (e.g. after a failed PR push) must not stack duplicate sections.
       if (existing.Contains($"\n## {newVersion}\n", StringComparison.Ordinal)) return;
 
       const string heading = "# Releases\n";
@@ -108,13 +107,13 @@ internal sealed partial class UpdateIconsCommand
       File.WriteAllText(releasesPath, $"# Releases\n\n{newSection}{existing}");
     }
 
-    private async Task<bool> BuildAsync(string repoRoot, CancellationToken ct)
+    private async Task<bool> BuildAsync(string repoRoot, CancellationToken cancellationToken)
     {
       Terminal.WriteLine("\nVerifying build after icon update...");
       int exitCode = await DotNet.Build(Path.Combine(repoRoot, "timewarp-heroicons.slnx"))
         .WithConfiguration("Release")
         .WithWorkingDirectory(repoRoot)
-        .RunAsync(ct);
+        .RunAsync(cancellationToken);
 
       if (exitCode != 0)
       {
@@ -126,17 +125,15 @@ internal sealed partial class UpdateIconsCommand
       return true;
     }
 
-    // PRs opened with the workflow GITHUB_TOKEN do not trigger other workflows, so the
-    // sync run itself is the test gate for the PR it opens.
-    private async Task<bool> TestAsync(string repoRoot, CancellationToken ct)
+    private async Task<bool> TestAsync(string repoRoot, CancellationToken cancellationToken)
     {
       Terminal.WriteLine("\nRunning tests after icon update...");
       int exitCode = await DotNet.Test()
         .WithProject(Path.Combine(repoRoot, "timewarp-heroicons.slnx"))
         .WithConfiguration("Release")
         .WithWorkingDirectory(repoRoot)
-        .RunAsync(ct);
-      if (exitCode == 0) exitCode = await RunfileTests.RunAsync(repoRoot, Terminal, ct);
+        .RunAsync(cancellationToken);
+      if (exitCode == 0) exitCode = await RunfileTests.RunAsync(repoRoot, Terminal, cancellationToken);
 
       if (exitCode != 0)
       {

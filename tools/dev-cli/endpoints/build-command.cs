@@ -2,8 +2,8 @@
 // Build all projects in the repository
 #endregion
 #region Design
+// The dev CLI is a standalone runfile outside the solution. Build it separately so its diagnostics are visible.
 // Discovers the repository root dynamically using Git.FindRoot()
-// Handler stores Command and Ct as fields so private methods are zero-parameter
 // Streams MSBuild output via Amuru RunAsync by default; --quiet uses CaptureAsync
 #endregion
 
@@ -21,8 +21,8 @@ internal sealed class BuildCommand : ICommand<Unit>
   internal sealed class Handler : IRequestHandler<BuildCommand, Unit>
   {
     private readonly ITerminal Terminal;
-    private BuildCommand Command = null!;
-    private CancellationToken Ct;
+    private BuildCommand BuildCommand = null!;
+    private CancellationToken CancellationToken;
     private string RepoRoot = null!;
 
     public Handler(ITerminal terminal)
@@ -32,12 +32,13 @@ internal sealed class BuildCommand : ICommand<Unit>
 
     public async ValueTask<Unit> Handle(BuildCommand command, CancellationToken ct)
     {
-      Command = command;
-      Ct = ct;
+      BuildCommand = command;
+      CancellationToken = ct;
 
       if (!FindRepoRoot()) return Unit.Value;
       if (!await CleanAsync()) return Unit.Value;
-      if (!await BuildAsync()) return Unit.Value;
+      if (!await BuildAsync("timewarp-heroicons.slnx")) return Unit.Value;
+      if (!await BuildAsync(Path.Combine("tools", "dev-cli", "dev.cs"))) return Unit.Value;
 
       Terminal.WriteLine("\nBuild completed successfully!".Green());
       return Unit.Value;
@@ -59,37 +60,37 @@ internal sealed class BuildCommand : ICommand<Unit>
 
     private async Task<bool> CleanAsync()
     {
-      if (!Command.Clean) return true;
+      if (!BuildCommand.Clean) return true;
 
       Terminal.WriteLine("\nCleaning before build...");
-      CommandResult command = DotNet.Clean()
+      CommandResult commandResult = DotNet.Clean()
         .WithWorkingDirectory(RepoRoot)
         .WithNoValidation()
         .Build();
 
-      return await ExecuteAsync(command, "Clean failed!");
+      return await ExecuteAsync(commandResult, "Clean failed!");
     }
 
-    private async Task<bool> BuildAsync()
+    private async Task<bool> BuildAsync(string target)
     {
-      Terminal.WriteLine("\nBuilding...");
-      CommandResult command = DotNet.Build(Path.Combine(RepoRoot, "timewarp-heroicons.slnx"))
+      Terminal.WriteLine($"\nBuilding {target}...");
+      CommandResult commandResult = DotNet.Build(Path.Combine(RepoRoot, target))
         .WithConfiguration("Release")
         .WithWorkingDirectory(RepoRoot)
         .WithNoValidation()
         .Build();
 
-      return await ExecuteAsync(command, "Build failed!");
+      return await ExecuteAsync(commandResult, "Build failed!");
     }
 
-    private async Task<bool> ExecuteAsync(CommandResult command, string failureMessage)
+    private async Task<bool> ExecuteAsync(CommandResult commandResult, string failureMessage)
     {
-      if (Command.Quiet)
+      if (BuildCommand.Quiet)
       {
-        CommandOutput result = await command.CaptureAsync(Ct);
-        if (!result.Success)
+        CommandOutput commandOutput = await commandResult.CaptureAsync(CancellationToken);
+        if (!commandOutput.Success)
         {
-          Terminal.WriteErrorLine(result.Combined);
+          Terminal.WriteErrorLine(commandOutput.Combined);
           Terminal.WriteErrorLine(failureMessage.Red());
           Environment.ExitCode = 1;
           return false;
@@ -98,7 +99,7 @@ internal sealed class BuildCommand : ICommand<Unit>
         return true;
       }
 
-      int exitCode = await command.RunAsync(Ct);
+      int exitCode = await commandResult.RunAsync(CancellationToken);
       if (exitCode != 0)
       {
         Terminal.WriteErrorLine(failureMessage.Red());
